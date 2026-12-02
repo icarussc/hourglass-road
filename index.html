@@ -5,62 +5,89 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Hourglass Road</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700&family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700&family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,500&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: an 80s painted fantasy paperback: heroic, warm, a little earnest.
-   IDEA: the app is a paperback in your hand; the cover painting is the timer, the inside pages are your character sheet and quest map.
-   PICTURE: painted dusk cover, a moon ringed with an arcane sigil counting down, a wizard on a crag above a winding road.
-   COLOUR and TYPE: midnight blue ground, aged-paper pages, gold foil; arcane teal, ember, gold road per phase; Cinzel Decorative + Crimson Pro.
-   LAYOUT: cover and controls first, pages beside (stacked on narrow screens). */
-:root{color-scheme:dark;--bg:#0f1329;--ink:#2a1c10;--paper:#ecdcb2;--paper2:#e2cf9f;--rule:#8b6a3a;--gold:#e8b64a;--pale:#f6e6b8;--muted:#6b5232;
---ph:#46d3c8;--ph-ink:#0f1329}
+/* VOICE: an 80s painted fantasy paperback lying on a desk under a lamp.
+   IDEA: the whole app is the book. The cover is the timer; its seal, library label and dog-ear are the controls; sticky notes open it to the inside pages.
+   PICTURE: painted dusk cover with a moon-sigil countdown and a wizard above a winding road.
+   COLOUR and TYPE: dark wood desk, aged paper, gold foil; arcane teal, ember, gold per phase; Cinzel Decorative, Crimson Pro, Caveat for handwriting.
+   LAYOUT: one centered book; opens to a two-page spread on wide screens, a single page on narrow ones. */
+:root{color-scheme:dark;--ink:#2a1c10;--paper:#ecdcb2;--paper2:#e2cf9f;--rule:#8b6a3a;--gold:#e8b64a;--pale:#f6e6b8;--muted:#6b5232;--ph:#46d3c8;--ph-ink:#0f1329;--bw:420px}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 body[data-phase=short]{--ph:#f2a33a}body[data-phase=long]{--ph:#ef7a4e}body[data-phase=walk]{--ph:#ffd36b}
 *{box-sizing:border-box;min-width:0}
-html{background:var(--bg)}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 30% 0%,#1d2550 0%,var(--bg) 60%) fixed;color:var(--pale);font:17px/1.5 "Crimson Pro",Georgia,serif;overflow-x:clip}
-h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;line-height:1.1;margin:0;text-wrap:balance}
-.wrap{max-width:1120px;margin:0 auto;padding:clamp(16px,3vw,36px) max(4vw,14px) 48px}
-.grid{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:28px;align-items:start}
-@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.cover{max-width:460px;margin:0 auto}}
-.cover{position:relative;aspect-ratio:2/3;border-radius:6px 14px 14px 6px;overflow:hidden;box-shadow:-6px 0 0 -2px #0a0d1f inset,0 18px 40px -10px #000c,0 0 0 1px #000}
-.cover>svg{position:absolute;inset:0;width:100%;height:100%}
-.bubble{position:absolute;left:5%;bottom:37%;max-width:50%;background:var(--paper);color:var(--ink);border-radius:12px;padding:7px 12px;font-weight:600;font-style:italic;font-size:clamp(14px,2.2vw,16px);box-shadow:0 4px 14px #0008;border:1px solid var(--rule)}
-.bubble::after{content:"";position:absolute;left:26%;bottom:-8px;border:8px solid transparent;border-bottom:0;border-top-color:var(--paper)}
-.controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
-button{font:700 16px Cinzel,Georgia,serif;border-radius:10px;min-height:44px;padding:0 16px;cursor:pointer;background:#1a2146;color:var(--gold);border:1px solid #e8b64a88}
-button:hover{border-color:var(--gold)}
-button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--ph);outline-offset:2px}
-#go{background:linear-gradient(var(--ph),color-mix(in srgb,var(--ph) 70%,#000));color:var(--ph-ink);border:1px solid #0006;font-size:18px;min-width:160px;box-shadow:0 0 18px -4px var(--ph),inset 0 1px 0 #fff6}
-#go:active{transform:translateY(1px)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.chips button{min-height:38px;font-size:14px;padding:0 12px}
-.chips button[aria-pressed=true]{background:#2a3266;border-color:var(--ph);color:var(--pale)}
-.note{color:#b9b39b;font-size:15px;margin:12px 0 0}
-.page{background:radial-gradient(circle at 90% 8%,#8b6a3a22,transparent 30%),radial-gradient(circle at 8% 92%,#8b6a3a1c,transparent 35%),linear-gradient(var(--paper),var(--paper2));color:var(--ink);border-radius:4px;padding:20px 22px;margin-bottom:18px;box-shadow:inset 0 0 0 6px var(--paper),inset 0 0 0 7px var(--rule),inset 0 0 0 9px var(--paper),inset 0 0 0 10px #8b6a3a77,0 10px 24px -8px #000a}
-.page h2{font-size:22px;margin-bottom:2px}
-.page .sub{color:var(--muted);margin:0 0 10px;font-style:italic}
-.page button{background:var(--paper);color:var(--ink);border-color:var(--rule)}
-.bar{height:14px;border-radius:7px;background:#00000018;border:1px solid #8b6a3a88;overflow:hidden;margin:6px 0}
+html{background:#120c08}
+body{margin:0;min-height:100vh;display:grid;place-items:center;overflow:hidden;font:17px/1.5 "Crimson Pro",Georgia,serif;color:var(--ink);
+  background:radial-gradient(ellipse 70% 60% at 50% 42%,#4a3322 0%,#2a1d14 45%,#120c08 100%),repeating-linear-gradient(92deg,#ffffff05 0 2px,transparent 2px 9px)}
+h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;line-height:1.1;margin:0;text-wrap:balance}
+.stage{position:relative;width:var(--bw);height:calc(var(--bw)*1.5);perspective:2400px;transition:transform .8s cubic-bezier(.6,.05,.3,1);margin:44px 0 20px}
+body.open.spread .stage{transform:translateX(calc(var(--bw)/2))}
+/* pages block under the cover */
+.pages{position:absolute;inset:0;border-radius:2px 8px 8px 2px;z-index:1;
+  background:radial-gradient(circle at 92% 6%,#8b6a3a22,transparent 30%),radial-gradient(circle at 8% 94%,#8b6a3a1a,transparent 35%),linear-gradient(90deg,#d8c595,var(--paper) 6%,var(--paper2));
+  box-shadow:2px 1px 0 #d6c294,4px 2px 0 #c9b483,6px 3px 0 #bba571,0 24px 50px -12px #000e}
+.pv{position:absolute;inset:0;overflow:auto;padding:40px clamp(16px,6%,30px) 34px;opacity:0;visibility:hidden;transition:opacity .35s .35s}
+body.open .pv.on{opacity:1;visibility:visible}
+.runhead{position:absolute;top:12px;left:0;right:0;text-align:center;font:700 11px Cinzel,serif;letter-spacing:.08em;color:var(--muted);opacity:0;transition:opacity .3s .4s;pointer-events:none;z-index:2}
+.folio{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-style:italic;color:var(--muted);font-size:14px;opacity:0;transition:opacity .3s .4s;pointer-events:none}
+body.open .runhead,body.open .folio{opacity:1}
+.pv h2{font-size:22px;margin-bottom:2px}
+.sub{color:var(--muted);margin:0 0 10px;font-style:italic}
+.bar{height:12px;border-radius:6px;background:#00000018;border:1px solid #8b6a3a88;overflow:hidden;margin:6px 0}
 .bar i{display:block;height:100%;width:0;transition:width .6s;background:linear-gradient(90deg,#c9962e,#ffd36b)}
 .bar.wl i{background:linear-gradient(90deg,#b4562e,#ef7a4e,#ffd36b)}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 4px;text-align:center}
-@media(max-width:520px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 4px;text-align:center}
 .stats div{border:1px solid #8b6a3a66;border-radius:8px;padding:6px 4px;background:#ffffff22}
-.stats b{display:block;font:700 26px Cinzel,serif;line-height:1.1}
+.stats b{display:block;font:700 24px Cinzel,serif;line-height:1.1}
 .stats span{font-size:14px;color:var(--muted)}
 .small{font-size:15px;color:var(--muted);margin:4px 0 0}
-.mapfig{position:relative;margin-top:6px}
-.mapfig svg{width:100%;height:auto;display:block}
+.pv button{font:700 15px Cinzel,Georgia,serif;border-radius:9px;min-height:44px;padding:0 14px;cursor:pointer;background:var(--paper);color:var(--ink);border:1px solid var(--rule)}
+.pv button[aria-pressed=true]{background:#1a2146;color:var(--gold)}
+button:focus-visible,input:focus-visible,[role=button]:focus-visible{outline:3px solid var(--ph);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#map{width:100%;height:auto;display:block;margin-top:6px}
 .loot{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;padding:0;list-style:none}
-.loot li{background:#ffffff33;border:1px solid #8b6a3a77;border-radius:999px;padding:2px 12px 2px 8px;font-weight:600;font-size:15px;white-space:nowrap}
+.loot li{background:#ffffff33;border:1px solid #8b6a3a77;border-radius:999px;padding:2px 12px 2px 8px;font-weight:600;font-size:15px}
 .loot li::before{content:"◆";color:#8b3a2a;margin-right:6px;font-size:12px}
-details summary{cursor:pointer;font:700 20px Cinzel,serif;min-height:44px;display:flex;align-items:center}
-.set{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:8px 12px;align-items:center;margin-top:6px}
+.set{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:8px 12px;align-items:center;margin-top:6px}
 .set input{font:16px "Crimson Pro",serif;width:100%;min-height:40px;border-radius:8px;border:1px solid var(--rule);background:#fff6;color:var(--ink);padding:0 8px}
 .set input[type=number]{text-align:right}
 .set input[type=range]{accent-color:#8b3a2a;padding:0;border:0;background:none}
-.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.set input[type=checkbox]{width:22px;height:22px;min-height:0;justify-self:end}
+/* the cover */
+.cover{position:absolute;inset:0;z-index:3;transform-origin:left center;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.6,.05,.3,1),opacity .5s}
+body.open.spread .cover{transform:rotateY(-178deg)}
+body.open:not(.spread) .cover{transform:rotateY(-95deg);opacity:0;pointer-events:none}
+.front,.inside{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.front{border-radius:4px 10px 10px 4px;overflow:hidden;box-shadow:inset 7px 0 0 -3px #0007,0 22px 44px -10px #000e,0 0 0 1px #000}
+.front>svg{position:absolute;inset:0;width:100%;height:100%}
+.inside{transform:rotateY(180deg);border-radius:10px 4px 4px 10px;cursor:pointer;display:grid;place-items:center;
+  background:radial-gradient(circle at 20% 30%,#2f4fa8aa,transparent 22%),radial-gradient(circle at 70% 20%,#b4462e88,transparent 20%),radial-gradient(circle at 40% 75%,#e8b64a77,transparent 24%),radial-gradient(circle at 85% 70%,#1a2146,transparent 30%),
+  repeating-radial-gradient(ellipse 140% 60% at 30% 40%,#1f3466 0 14px,#1a2146 14px 30px,#2a2d5a 30px 33px,#1a2146 33px 48px)}
+.plate{background:linear-gradient(var(--paper),var(--paper2));color:var(--ink);padding:22px 26px;border-radius:4px;text-align:center;min-width:62%;box-shadow:inset 0 0 0 5px var(--paper),inset 0 0 0 6px var(--rule),0 10px 24px #0008}
+.plate small{display:block;font:700 12px Cinzel,serif;letter-spacing:.2em;color:var(--muted)}
+.plate b{display:block;font:900 22px "Cinzel Decorative",Cinzel,serif;margin:4px 0 10px}
+.plate .t{font:700 44px Cinzel,serif;line-height:1}
+.plate em{display:block;color:var(--muted);margin-top:4px}
+.ctl{cursor:pointer;transition:filter .2s;outline:none}
+.ctl:focus-visible{filter:brightness(1.2) drop-shadow(0 0 5px #fff) drop-shadow(0 0 2px var(--ph))}
+.ctl:hover{filter:brightness(1.18) drop-shadow(0 0 6px #fff6)}
+/* sticky notes */
+.tab{position:absolute;z-index:0;left:calc(100% - 10px);width:92px;height:46px;border:0;padding:4px 0 0 20px;text-align:left;cursor:pointer;
+  font:700 22px/1 Caveat,cursive;color:#3a2a12;box-shadow:2px 3px 6px #0007;transition:transform .25s}
+.tab::before{content:"";position:absolute;left:0;top:0;bottom:0;width:12px;background:#0000000f}
+.tab:hover{transform:translateX(5px) rotate(var(--r))}
+.tab{transform:rotate(var(--r))}
+.tab[aria-current=true]{transform:translateX(10px) rotate(var(--r))}
+.t-hero{top:10%;background:#ffe27a;--r:2deg}
+.t-map{top:26%;background:#a8e6b4;--r:-2deg}
+.t-loot{top:42%;background:#ffb3c7;--r:1.5deg}
+.t-set{left:8%;top:-34px;width:104px;height:48px;padding:6px 0 0 14px;background:#a9d4ff;--r:-3deg}
+.t-set:hover{transform:translateY(-4px) rotate(var(--r))}.t-set[aria-current=true]{transform:translateY(-8px) rotate(var(--r))}
+@media(max-width:520px){.tab{width:70px;font-size:18px;padding-left:13px}.t-set{width:84px}}
+body:not(.spread) .stage{transform:translateX(-20px)}
+body:not(.spread) .folio{display:none}
+/* alert */
 .modal{position:fixed;inset:0;background:#05081acc;display:grid;place-items:center;padding:16px;z-index:9}
 .modal[hidden]{display:none}
 .sheet{background:linear-gradient(var(--paper),var(--paper2));color:var(--ink);border-radius:4px;padding:26px 24px;max-width:440px;width:100%;text-align:center;box-shadow:inset 0 0 0 6px var(--paper),inset 0 0 0 7px var(--rule),0 20px 50px #000;animation:unfurl .45s cubic-bezier(.3,1.4,.5,1)}
@@ -68,7 +95,7 @@ details summary{cursor:pointer;font:700 20px Cinzel,serif;min-height:44px;displa
 .sheet h2{font:900 28px "Cinzel Decorative",Cinzel,serif;margin:6px 0 8px}
 .sheet p{margin:6px 0}
 .sheet .row{justify-content:center}
-.sheet button{background:var(--paper);color:var(--ink);border-color:var(--rule)}
+.sheet button{font:700 15px Cinzel,serif;border-radius:9px;min-height:44px;padding:0 14px;cursor:pointer;background:var(--paper);color:var(--ink);border:1px solid var(--rule)}
 .sheet .primary{background:#1a2146;color:var(--gold);border-color:#1a2146}
 #d20[hidden]{display:none}
 /* motion */
@@ -79,8 +106,9 @@ details summary{cursor:pointer;font:700 20px Cinzel,serif;min-height:44px;displa
 .orb{transform-box:fill-box;transform-origin:center}
 [data-state=alert] .orb{animation:pulse 1s ease-in-out infinite}
 @keyframes pulse{50%{transform:scale(1.7)}}
-#book,#spark{display:none}
+#book,#spark,#icPause{display:none}
 [data-state=run][data-phase=focus] #book,[data-state=alert] #spark{display:inline}
+[data-state=run] #icPause{display:inline}[data-state=run] #icPlay{display:none}
 #spark circle{animation:tw 1.2s ease-in-out infinite}#spark circle:nth-child(2){animation-delay:.4s}#spark circle:nth-child(3){animation-delay:.8s}
 @keyframes tw{50%{opacity:.1}}
 #prog{transition:stroke-dashoffset .4s linear}
@@ -90,17 +118,72 @@ details summary{cursor:pointer;font:700 20px Cinzel,serif;min-height:44px;displa
 </style>
 </head>
 <body data-phase="focus">
-<div class="wrap">
-<div class="grid">
-<main>
+<div class="stage" id="stage">
+  <div class="pages" id="pages">
+    <div class="runhead" id="runhead">The Hourglass Road</div>
+    <section class="pv" data-view="hero" aria-label="Character">
+      <h2 id="hero">Pip, the Apprentice</h2>
+      <p class="sub" id="lvl">Level 1</p>
+      <div class="bar"><i id="xpbar"></i></div>
+      <p class="small" id="xptxt"></p>
+      <div class="stats">
+        <div><b id="st-s">0</b><span>Spells studied</span></div>
+        <div><b id="st-w">0</b><span>Leagues walked</span></div>
+        <div><b id="st-r">0</b><span>Relics found</span></div>
+        <div><b id="st-t">0 · 0</b><span>Today: focus · walks</span></div>
+      </div>
+      <h3 style="font-size:18px;margin-top:14px">Wanderlust</h3>
+      <div class="bar wl"><i id="meter"></i></div>
+      <p class="small" id="walkTxt"></p>
+      <div class="row"><button id="walked">I walked on my own</button></div>
+    </section>
+    <section class="pv" data-view="map" aria-label="Quest map">
+      <h2 id="chap">Chapter 1</h2>
+      <p class="sub" id="chapsub"></p>
+      <svg id="map" viewBox="0 0 360 210" role="img" aria-label="Quest map"></svg>
+    </section>
+    <section class="pv" data-view="loot" aria-label="Satchel">
+      <h2>Satchel</h2>
+      <p class="sub">After each focus round, roll a d20: 18 or higher finds a relic, and a natural 20 adds 15 bonus XP.</p>
+      <ul class="loot" id="loot"></ul>
+    </section>
+    <section class="pv" data-view="set" aria-label="Settings">
+      <h2>Settings</h2>
+      <p class="sub">Jump to a phase</p>
+      <div class="row" id="chips" style="margin-top:0"><button data-p="focus">Focus</button><button data-p="short">Short rest</button><button data-p="long">Long rest</button><button data-p="walk">Walk</button></div>
+      <div class="set" style="margin-top:14px">
+        <label for="s-name">Wizard's name</label><input id="s-name" type="text" maxlength="20">
+        <label for="s-focus">Focus (min)</label><input id="s-focus" type="number" min="1" max="120">
+        <label for="s-short">Short rest (min)</label><input id="s-short" type="number" min="1" max="60">
+        <label for="s-long">Long rest (min)</label><input id="s-long" type="number" min="1" max="60">
+        <label for="s-every">Long rest after this many focus rounds</label><input id="s-every" type="number" min="2" max="12">
+        <label for="s-walkNth">Every Nth rest is a walk</label><input id="s-walkNth" type="number" min="2" max="8">
+        <label for="s-walkLen">Walk length (min)</label><input id="s-walkLen" type="number" min="2" max="60">
+        <label for="s-vol">Chime volume</label><input id="s-vol" type="range" min="0" max="100">
+        <label for="s-nag">Chime again each minute until dismissed</label><input id="s-nag" type="checkbox">
+      </div>
+      <div class="row"><button id="test">Test chime</button><button id="defaults">Restore defaults</button></div>
+      <p class="small">Progress is saved in this browser only.</p>
+    </section>
+    <div class="folio" id="folio">— i —</div>
+    <button class="tab t-hero" data-v="hero" aria-label="Open the character page">Hero</button>
+    <button class="tab t-map" data-v="map" aria-label="Open the quest map">Map</button>
+    <button class="tab t-loot" data-v="loot" aria-label="Open the satchel">Satchel</button>
+    <button class="tab t-set" data-v="set" aria-label="Open settings">Settings</button>
+  </div>
+
   <div class="cover" id="cover" data-phase="focus" data-state="idle">
-    <svg viewBox="0 0 400 600" aria-label="Book cover with the timer">
+    <div class="front">
+    <svg viewBox="0 0 400 600" aria-label="Book cover timer">
       <defs>
         <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1433"/><stop offset=".38" stop-color="#24407a"/><stop offset=".6" stop-color="#8a4f6b"/><stop offset=".76" stop-color="#e8854a"/><stop offset="1" stop-color="#f6c46a"/></linearGradient>
         <radialGradient id="glow"><stop offset="0" stop-color="#fff3c4" stop-opacity=".9"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></radialGradient>
         <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2b0"/><stop offset=".45" stop-color="#f0c04a"/><stop offset=".56" stop-color="#b9801f"/><stop offset="1" stop-color="#ffe38a"/></linearGradient>
+        <radialGradient id="foil" cx=".35" cy=".3"><stop offset="0" stop-color="#fff6c8"/><stop offset=".5" stop-color="#e8b64a"/><stop offset="1" stop-color="#9a6a18"/></radialGradient>
         <linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3c27a"/><stop offset="1" stop-color="#7a4f2a"/></linearGradient>
+        <linearGradient id="flap" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#b9a46f"/><stop offset=".6" stop-color="#ecdcb2"/><stop offset="1" stop-color="#fff4d6"/></linearGradient>
         <filter id="g" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <filter id="ds" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="1.5" dy="2.5" stdDeviation="2" flood-color="#000" flood-opacity=".55"/></filter>
         <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .2  0 0 0 0 .15  0 0 0 0 .1  0 0 0 .9 0"/></filter>
       </defs>
       <rect width="400" height="600" fill="url(#sky)"/>
@@ -147,70 +230,52 @@ details summary{cursor:pointer;font:700 20px Cinzel,serif;min-height:44px;displa
       <text x="200" y="110" text-anchor="middle" font-family="'Cinzel Decorative',Cinzel,serif" font-weight="900" font-size="46" fill="url(#gold)" stroke="#2a160a" stroke-width="3.5" paint-order="stroke">ROAD</text>
       <text id="bookline" x="200" y="134" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="11" fill="#f6e6b8" letter-spacing="2">BOOK I OF THE WANDERER SAGA</text>
       <text x="26" y="34" font-family="Cinzel,serif" font-weight="700" font-size="10" fill="#f6e6b8" opacity=".8" letter-spacing="2">FANTASY</text>
-      <text x="374" y="34" text-anchor="end" font-family="Cinzel,serif" font-weight="700" font-size="11" fill="#f6e6b8" opacity=".85"><title>Version 8</title>$8.95</text>
+      <text x="374" y="34" text-anchor="end" font-family="Cinzel,serif" font-weight="700" font-size="11" fill="#f6e6b8" opacity=".85"><title>Version 9</title>$9.95</text>
+      <text id="tag" x="214" y="534" text-anchor="middle" font-family="'Crimson Pro',serif" font-style="italic" font-weight="600" font-size="14" fill="#f6e6b8" stroke="#0b1433" stroke-width="3" paint-order="stroke">“Ready when you are, friend.”</text>
+      <text id="author" x="214" y="566" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="17" letter-spacing="3" fill="url(#gold)" stroke="#2a160a" stroke-width="2.5" paint-order="stroke">PIP</text>
       <rect x="10" y="10" width="380" height="580" rx="3" fill="none" stroke="url(#gold)" stroke-width="2.5"/>
       <rect x="16" y="16" width="368" height="568" rx="2" fill="none" stroke="#e8b64a" stroke-opacity=".4"/>
       <rect width="400" height="600" filter="url(#grain)" opacity=".13" pointer-events="none"/>
+
+      <!-- award seal: start / pause -->
+      <g id="seal" class="ctl" role="button" tabindex="0" aria-label="Start or pause" transform="translate(330 470)" filter="url(#ds)">
+        <title>Start / pause</title>
+        <path id="burst" fill="url(#foil)" stroke="#7a5a1e" stroke-width="1"/>
+        <circle r="24" fill="url(#foil)" stroke="#7a5a1e" stroke-width="1.2"/>
+        <circle r="20.5" fill="none" stroke="#fff2b0" stroke-opacity=".7" stroke-dasharray="1.5 2"/>
+        <path id="icPlay" d="M-6 -12 L10 -3 L-6 6Z" fill="#3a220c"/>
+        <g id="icPause" fill="#3a220c"><rect x="-8" y="-12" width="5" height="17" rx="1"/><rect x="3" y="-12" width="5" height="17" rx="1"/></g>
+        <text id="sealTxt" y="16" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="7.5" fill="#3a220c" letter-spacing="1">BEGIN</text>
+      </g>
+      <!-- library label: renew = reset -->
+      <g id="renew" class="ctl" role="button" tabindex="0" aria-label="Reset this phase" transform="translate(24 522) rotate(-4)" filter="url(#ds)">
+        <title>Renew (reset this phase)</title>
+        <path d="M0 2 Q0 0 2 0 H60 Q62 0 62 2 V44 L54 52 H2 Q0 52 0 50Z" fill="#f4efe0" stroke="#c9c2ad"/>
+        <path d="M54 52 L62 44 L55 45Z" fill="#cfc7ae"/>
+        <rect x="0" y="0" width="62" height="11" rx="2" fill="#b4462e"/>
+        <text x="31" y="8.5" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="6.5" fill="#fff" letter-spacing="1.2">LIBRARY</text>
+        <path d="M18 22 a7 7 0 1 0 7 -7" fill="none" stroke="#2a1c10" stroke-width="2" stroke-linecap="round"/><path d="M22 11 L26 15 L21 18" fill="none" stroke="#2a1c10" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="31" y="42" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="9" fill="#2a1c10">RENEW</text>
+        <text x="47" y="25" text-anchor="middle" font-family="'Crimson Pro',serif" font-size="7" fill="#6b5232">FIC</text><text x="47" y="32" text-anchor="middle" font-family="'Crimson Pro',serif" font-size="7" fill="#6b5232">HOU</text>
+      </g>
+      <!-- dog-ear: turn the page = skip -->
+      <g id="turn" class="ctl" role="button" tabindex="0" aria-label="Skip to the next phase">
+        <title>Turn the page (skip to the next phase)</title>
+        <path d="M346 600 L400 546 V600Z" fill="#120c08"/>
+        <path d="M346 600 L400 546 L352 552Z" fill="url(#flap)" stroke="#8b6a3a" stroke-width=".8"/>
+        <path d="M367 572 l8 -8 m-6 0 h6 v6" fill="none" stroke="#6b5232" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
     </svg>
-    <div class="bubble" id="bubble">Ready when you are, friend.</div>
-  </div>
-  <div class="controls">
-    <button id="go">Start focus</button>
-    <button id="reset" title="Restart this phase">Reset</button>
-    <button id="skip" title="End this phase now">Skip</button>
-  </div>
-  <div class="chips" id="chips"><button data-p="focus">Focus</button><button data-p="short">Short rest</button><button data-p="long">Long rest</button><button data-p="walk">Walk</button></div>
-  <p class="note" id="appnote">Keep this tab in its own window: the countdown shows in the window title and on the taskbar. After your first click, the chime plays even when the window is in the background. Space starts and pauses.</p>
-</main>
-
-<aside>
-  <section class="page">
-    <h2 id="hero">Pip, the Apprentice</h2>
-    <p class="sub" id="lvl">Level 1</p>
-    <div class="bar"><i id="xpbar"></i></div>
-    <p class="small" id="xptxt"></p>
-    <div class="stats">
-      <div><b id="st-s">0</b><span>Spells studied</span></div>
-      <div><b id="st-w">0</b><span>Leagues walked</span></div>
-      <div><b id="st-r">0</b><span>Relics found</span></div>
-      <div><b id="st-t">0 · 0</b><span>Today: focus · walks</span></div>
     </div>
-    <h3 style="font-size:18px;margin-top:14px">Wanderlust</h3>
-    <div class="bar wl"><i id="meter"></i></div>
-    <p class="small" id="walkTxt"></p>
-    <div class="row"><button id="walked">I walked on my own</button></div>
-  </section>
-
-  <section class="page">
-    <h2 id="chap">Chapter 1</h2>
-    <p class="sub" id="chapsub"></p>
-    <div class="mapfig"><svg id="map" viewBox="0 0 360 210" role="img" aria-label="Quest map"></svg></div>
-  </section>
-
-  <section class="page">
-    <h2>Satchel</h2>
-    <p class="sub">After each focus round, roll a d20: 18 or higher finds a relic, and a natural 20 adds 15 bonus XP.</p>
-    <ul class="loot" id="loot"></ul>
-  </section>
-
-  <details class="page">
-    <summary>Settings</summary>
-    <div class="set">
-      <label for="s-name">Wizard's name</label><input id="s-name" type="text" maxlength="20">
-      <label for="s-focus">Focus (min)</label><input id="s-focus" type="number" min="1" max="120">
-      <label for="s-short">Short rest (min)</label><input id="s-short" type="number" min="1" max="60">
-      <label for="s-long">Long rest (min)</label><input id="s-long" type="number" min="1" max="60">
-      <label for="s-every">Long rest after this many focus rounds</label><input id="s-every" type="number" min="2" max="12">
-      <label for="s-walkEvery">Walk about every (min)</label><input id="s-walkEvery" type="number" min="20" max="240">
-      <label for="s-walkLen">Walk length (min)</label><input id="s-walkLen" type="number" min="2" max="60">
-      <label for="s-vol">Chime volume</label><input id="s-vol" type="range" min="0" max="100">
-      <label for="s-nag">Chime again each minute until dismissed</label><input id="s-nag" type="checkbox" style="width:22px;height:22px;min-height:0;justify-self:end">
+    <div class="inside" id="inside" title="Close the book">
+      <div class="plate">
+        <small>EX LIBRIS</small>
+        <b id="plateName">Pip</b>
+        <div class="t" id="plateTime">25:00</div>
+        <em id="platePh">Focus</em>
+      </div>
     </div>
-    <div class="row"><button id="test">Test chime</button><button id="defaults">Restore defaults</button></div>
-    <p class="small">The walk clock runs only while a timer runs. When a focus round ends, the walk takes that break if it's the one nearest the walk mark. Progress is saved in this browser only.</p>
-  </details>
-</aside>
-</div>
+  </div>
 </div>
 
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="m-t">
@@ -227,7 +292,7 @@ details summary{cursor:pointer;font:700 20px Cinzel,serif;min-height:44px;displa
 {
 const $=s=>document.querySelector(s);
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const DEF={focus:25,short:5,long:15,every:4,walkEvery:90,walkLen:10,vol:60,nag:true,name:'Pip'};
+const DEF={focus:25,short:5,long:15,every:4,walkNth:3,walkLen:10,vol:60,nag:true,name:'Pip'};
 const NAMES={focus:'Focus',short:'Short rest',long:'Long rest',walk:'Walk'};
 const REG=[
  ['The Hollowmere Road',['Hearthstone Inn','Old Mill','Willow Ford','Hollowmere','Standing Stones','Greywatch Bridge']],
@@ -239,19 +304,17 @@ const REG=[
 const RELICS=['Moonstone Ring','Ember Quill','Owlfeather Cloak','Lantern of Small Hours','Boots of the Long Road','Hourglass of Remembering','Tome of Quiet Focus',"Wayfarer's Compass",'Vial of Starlight','Dragon-scale Bookmark','Map of Doubtful Accuracy','Teacup of Endless Tea'];
 const TITLES=[[17,'Loremaster'],[12,'Archmage'],[8,'Magus'],[5,'Journeyman Mage'],[3,'Hedge Wizard'],[1,'Apprentice']];
 const PTS=[[28,172],[92,118],[158,158],[218,92],[282,138],[334,66]];
+const FOLIO={hero:'iii',map:'vii',loot:'xi',set:'xiv'};
 const today=()=>new Date().toDateString();
 const newDay=()=>({date:today(),flowers:0,walks:0,snoozes:0});
 let cfg={...DEF,...LS.get('pip-cfg',{})};
 let day=LS.get('pip-day',null);if(!day||day.date!==today())day=newDay();
-let H=LS.get('hg-hero',null);
-if(!H){H={xp:day.flowers*10+day.walks*25,studied:day.flowers,walked:day.walks,loot:{}}}
-let S=Object.assign({phase:'focus',running:false,endAt:0,remain:cfg.focus*60000,cycle:0,walkMs:0,last:0,alert:null,date:today()},LS.get('pip-state',{}));
-if(S.date!==today()){S.walkMs=0;S.cycle=0;S.date=today()}
-let D=null,ac=null,trayOn=false,nagT=null,flip=false,lastSave=0;
+let H=LS.get('hg-hero',null)||{xp:0,studied:0,walked:0,loot:{}};
+let S=Object.assign({phase:'focus',running:false,endAt:0,remain:cfg.focus*60000,cycle:0,rests:0,owed:false,alert:null},LS.get('pip-state',{}));
+S.rests=S.rests||0;
+let ac=null,nagT=null,flip=false,lastSave=0,view=null;
 
 const len=p=>({focus:cfg.focus,short:cfg.short,long:cfg.long,walk:cfg.walkLen}[p])*60000;
-const thr=()=>cfg.walkEvery*60000;
-const walkSoon=()=>S.walkMs>=thr()-(cfg.focus+cfg.short)*30000;
 const remNow=()=>S.running?Math.max(0,S.endAt-Date.now()):S.remain;
 const fmt=ms=>{const t=Math.ceil(ms/1000);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
 const save=()=>{LS.set('pip-state',S);LS.set('pip-day',day);LS.set('pip-cfg',cfg);LS.set('hg-hero',H)};
@@ -263,6 +326,9 @@ const where=w=>w<=0?{ch:0,pos:0}:{ch:Math.floor((w-1)/5),pos:(w-1)%5+1};
 const place=(ch,pos)=>REG[ch%REG.length][1][pos];
 const nextStop=()=>{const{ch,pos}=where(H.walked);return pos<5?place(ch,pos+1):place(ch+1,1)};
 const nm=()=>cfg.name||'Pip';
+// rests until the next walk, counting the next rest as 1
+const restsToWalk=()=>S.owed?1:cfg.walkNth-(S.rests%cfg.walkNth);
+const nextIsWalk=()=>restsToWalk()===1;
 
 function ensureAudio(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}}
 function chime(kind){
@@ -273,70 +339,44 @@ function chime(kind){
       g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(v*a,.0002),t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+1.6);
       o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+1.7)})});
 }
+function askPerms(){try{if('Notification' in window&&Notification.permission==='default')Promise.resolve(Notification.requestPermission()).catch(()=>{})}catch(e){}}
+function notify(body){try{if('Notification' in window&&Notification.permission==='granted')new Notification('The Hourglass Road',{body,requireInteraction:true})}catch(e){}}
 
-function icon(n){
-  const c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d');x.scale(n/256,n/256);
-  const bg=x.createLinearGradient(0,0,0,256);bg.addColorStop(0,'#1d2a5c');bg.addColorStop(1,'#e8854a');
-  x.fillStyle=bg;x.beginPath();x.roundRect?x.roundRect(8,8,240,240,48):x.rect(8,8,240,240);x.fill();
-  x.fillStyle='#f6e6b8';x.beginPath();x.arc(128,104,56,0,7);x.fill();
-  x.fillStyle='#2f4fa8';x.beginPath();x.moveTo(70,200);x.quadraticCurveTo(120,120,170,40);x.quadraticCurveTo(150,120,186,200);x.closePath();x.fill();
-  x.fillStyle='#243f94';x.beginPath();x.ellipse(128,202,84,18,0,0,7);x.fill();
-  x.fillStyle='#e8b64a';x.beginPath();x.arc(138,150,11,0,7);x.fill();
-  return c.toDataURL('image/png');
-}
-async function setTray(){
-  if(!D||!D.tray)return;
-  try{if(await D.permissions.state('menu-bar')!=='granted')return;
-    const status=(S.running?fmt(remNow())+' left · ':'Paused · ')+NAMES[S.phase];
-    await D.tray.set({icon:icon(64),iconIsTemplate:false,title:'Hourglass',toolTip:status,menu:[
-      {label:status,enabled:false},{type:'separator'},
-      {label:S.running?'Pause':'Start '+NAMES[S.phase].toLowerCase(),click:()=>{S.running?pause():start()}},
-      {label:'Show window',click:showWin},{label:'Hide to tray',click:hideWin}]});
-    trayOn=true}catch(e){}
-}
-function showWin(){if(D&&D.window)D.window.show().catch(()=>{})}
-async function hideWin(){if(!D||!D.window)return;if(!trayOn)await askPerms();D.window.hide().catch(()=>{})}
-async function askPerms(){
-  if(D&&D.permissions){try{const st=await D.permissions.state();const want=['notifications','menu-bar'].filter(n=>st[n]==='prompt');if(want.length)await D.permissions.request(want);await setTray()}catch(e){}}
-  else{try{if('Notification' in window&&Notification.permission==='default')Promise.resolve(Notification.requestPermission()).catch(()=>{})}catch(e){}}
-}
-function notify(body){
-  if(D&&D.notification){D.notification.show({body}).catch(()=>{});return}
-  try{if('Notification' in window&&Notification.permission==='granted')new Notification('The Hourglass Road',{body,requireInteraction:true})}catch(e){}
-}
-
-function start(){ensureAudio();if(S.running)return;if(S.remain<=0)S.remain=len(S.phase);
-  S.running=true;S.endAt=Date.now()+S.remain;S.last=Date.now();if(S.phase==='walk')S.walkMs=0;save();render();
-  askPerms().then(()=>{if(cfg.autoHide&&trayOn&&S.running)setTimeout(hideWin,700)})}
-function pause(){S.remain=remNow();S.running=false;save();render();setTray()}
-function setPhase(p){S.phase=p;S.running=false;S.remain=len(p);save();render();setTray()}
+function start(){ensureAudio();askPerms();if(S.running)return;if(S.remain<=0)S.remain=len(S.phase);
+  S.running=true;S.endAt=Date.now()+S.remain;save();render()}
+function pause(){S.remain=remNow();S.running=false;save();render()}
+function toggle(){S.running?pause():start()}
+function setPhase(p){S.phase=p;S.running=false;S.remain=len(p);save();render()}
 
 function gainXP(n){const before=level(H.xp);H.xp+=n;const after=level(H.xp);return after>before?after:0}
 function logWalk(info){
-  H.walked++;day.walks++;S.walkMs=0;S.cycle=0;
+  H.walked++;day.walks++;
   const{ch,pos}=where(H.walked);info.place=place(ch,pos);info.chapDone=pos===5?REG[ch%REG.length][0]:'';
   info.lvl=gainXP(25)||info.lvl;
 }
 function finish(skipped){
   const p=S.phase,rem=remNow();S.running=false;let next;const info={};
   if(p==='focus'){
-    if(!skipped){day.flowers++;H.studied++;S.cycle++;
+    if(!skipped){day.flowers++;H.studied++;
       const r=1+Math.floor(Math.random()*20);info.roll=r;info.lvl=gainXP(10);
       if(r>=18){const it=RELICS[Math.floor(Math.random()*RELICS.length)];H.loot[it]=(H.loot[it]||0)+1;info.relic=it}
       if(r===20)info.lvl=gainXP(15)||info.lvl;}
-    next=walkSoon()?'walk':(S.cycle>0&&S.cycle%cfg.every===0?'long':'short');
+    S.cycle++;
+    const walk=nextIsWalk();S.rests++;S.owed=false;
+    next=walk?'walk':(S.cycle%cfg.every===0?'long':'short');
   }else{
     if(p==='walk'&&(!skipped||len('walk')-rem>=len('walk')/2))logWalk(info);
     next='focus';
   }
   S.phase=next;S.remain=len(next);
   if(!skipped)raise(p,next,info);else if(info.place)raise('walk',next,info,true);
-  save();render();renderStats();setTray();
+  save();render();renderStats();
 }
 
 function raise(done,next,info,quiet){
+  closeBook();
   S.alert={done,next,...info};showAlert();
-  if(!quiet){chime(next==='walk'?'walk':'soft');const a=alertText();notify(a.t+' '+a.b);if(D&&D.window)D.window.show().catch(()=>{});
+  if(!quiet){chime(next==='walk'?'walk':'soft');const a=alertText();notify(a.t+' '+a.b);
     clearInterval(nagT);nagT=setInterval(()=>{if(S.alert&&cfg.nag)chime(S.alert.next==='walk'?'walk':'soft')},60000);}
 }
 function rollLine(a){
@@ -347,10 +387,10 @@ function rollLine(a){
   return`Loot roll: ${a.roll}. Nothing glitters this time.`;
 }
 function alertText(){
-  const a=S.alert,m=Math.round(S.walkMs/60000);let t,b;
-  if(a.next==='walk'){t='The road calls!';b=`${m} minutes at the desk. ${nm()} takes up the staff and points toward ${nextStop()}. +10 XP for the spell.`}
-  else if(a.done==='focus'){t='Spell studied.';b=`+10 XP. Take a ${a.next==='long'?'long':'short'} rest (${cfg[a.next]} min).${walkSoon()?'':' The road calls in about '+Math.max(1,Math.ceil((thr()-S.walkMs)/60000))+' timer-minutes.'}`}
-  else if(a.done==='walk'){t=`${a.place} reached!`;b=`+25 XP. Walk clock reset.${a.chapDone?` Chapter complete: ${a.chapDone}. A new road opens.`:''}`}
+  const a=S.alert;let t,b;
+  if(a.next==='walk'){t='The road calls!';b=`${a.done==='focus'?'+10 XP. ':''}This rest is a walk. ${nm()} takes up the staff and points toward ${nextStop()}.`}
+  else if(a.done==='focus'){const k=restsToWalk();t='Spell studied.';b=`+10 XP. Take a ${a.next==='long'?'long':'short'} rest (${cfg[a.next]} min). The road calls after ${k} more focus round${k>1?'s':''}.`}
+  else if(a.done==='walk'){t=`${a.place} reached!`;b=`+25 XP.${a.chapDone?` Chapter complete: ${a.chapDone}. A new road opens.`:''}`}
   else{t='The fire burns low.';b='Back to the tomes?'}
   let x=rollLine(a);if(a.lvl)x+=(x?' ':'')+`Level up! ${nm()} is now a level ${a.lvl} ${title(a.lvl)}.`;
   return{t,b,x};
@@ -361,35 +401,33 @@ function showAlert(){
   const box=$('#m-btns');box.innerHTML='';
   const btn=(label,cls,fn)=>{const b=document.createElement('button');b.textContent=label;b.className=cls;b.onclick=()=>{dismiss();fn&&fn()};box.appendChild(b);return b};
   const first=btn('Start '+NAMES[nx].toLowerCase(),'primary',start);
-  if(nx==='walk')btn('Short rest instead','',()=>{day.snoozes++;setPhase('short');start()});
+  if(nx==='walk')btn('Short rest instead','',()=>{day.snoozes++;S.owed=true;setPhase('short');start()});
   btn('Dismiss','');
   $('#modal').hidden=false;render();setTimeout(()=>first.focus(),50);
 }
 function dismiss(){S.alert=null;clearInterval(nagT);$('#modal').hidden=true;save();render();renderStats()}
 
-function bubble(){
-  if(S.alert)return S.alert.next==='walk'?'The road calls! Up, up!':'Ah, the hourglass has run out.';
+function tagline(){
+  if(S.alert)return S.alert.next==='walk'?'The road calls! Up, up!':'The hourglass has run dry.';
   if(S.phase==='walk')return S.running?`Onward, to ${nextStop()}!`:'Boots laced. Shall we?';
-  if(!S.running)return S.remain<len(S.phase)?'Paused. I shall wait.':'Ready when you are, friend.';
-  if(S.phase==='focus')return walkSoon()?'My feet itch. The road soon…':'Studying the arcane tomes…';
+  if(!S.running)return S.remain<len(S.phase)?'Paused. The wizard waits.':'Ready when you are, friend.';
+  if(S.phase==='focus')return nextIsWalk()?'His feet itch. The road soon…':'Studying the arcane tomes…';
   return S.phase==='long'?'Stew and song at the inn.':'A moment by the fire.';
 }
-// Time goes first so a shortened taskbar label still shows it.
-function winTitle(rem,L){
-  const t=fmt(rem);
-  return S.running?`${t} · ${NAMES[S.phase]}`:`${t} · ${NAMES[S.phase]} (${rem<L?'paused':'ready'})`;
-}
+function winTitle(rem,L){const t=fmt(rem);return S.running?`${t} · ${NAMES[S.phase]}`:`${t} · ${NAMES[S.phase]} (${rem<L?'paused':'ready'})`}
 function render(){
-  const rem=remNow(),L=len(S.phase);
-  $('#time').textContent=fmt(rem);$('#phase').textContent=NAMES[S.phase].toUpperCase();
+  const rem=remNow(),L=len(S.phase),t=fmt(rem);
+  $('#time').textContent=t;$('#phase').textContent=NAMES[S.phase].toUpperCase();
   $('#prog').style.strokeDashoffset=String(628.32*(1-rem/L));
   document.body.dataset.phase=S.phase;const cv=$('#cover');cv.dataset.phase=S.phase;cv.dataset.state=S.alert?'alert':S.running?'run':'idle';
-  $('#go').textContent=S.running?'Pause':rem<L?'Resume':'Start '+NAMES[S.phase].toLowerCase();
+  $('#sealTxt').textContent=S.running?'PAUSE':rem<L?'RESUME':'BEGIN';
+  $('#tag').textContent='“'+tagline()+'”';
+  $('#plateTime').textContent=t;$('#platePh').textContent=NAMES[S.phase]+(S.running?'':' · paused');
+  $('#runhead').textContent=`The Hourglass Road · ${t} · ${NAMES[S.phase]}`;
   for(const b of document.querySelectorAll('#chips button'))b.setAttribute('aria-pressed',b.dataset.p===S.phase);
-  $('#bubble').textContent=bubble();
-  $('#meter').style.width=(Math.min(1,S.walkMs/thr())*100).toFixed(1)+'%';
-  const since=Math.floor(S.walkMs/60000);
-  $('#walkTxt').textContent=S.phase==='walk'?'On the road now. The clock restarts when you return.':walkSoon()?`${since} min at the desk. Your next rest becomes a walk.`:`${since} of ${cfg.walkEvery} min. The road calls in about ${Math.ceil((thr()-S.walkMs)/60000)} timer-minutes.`;
+  const k=restsToWalk(),N=cfg.walkNth;
+  $('#meter').style.width=(S.owed?100:((N-k)/(N-1||1))*100).toFixed(1)+'%';
+  $('#walkTxt').textContent=S.phase==='walk'?'On the road now.':k===1?'Your next rest is a walk.':`A walk comes after ${k} more focus rounds (every ${N}${N===2?'nd':N===3?'rd':'th'} rest).`;
   if(!S.alert)document.title=winTitle(rem,L);
 }
 function renderMap(){
@@ -413,6 +451,7 @@ function renderStats(){
   $('#hero').textContent=`${nm()}, the ${title(L)}`;
   $('#lvl').textContent=`Level ${L} wizard`;
   $('#bookline').textContent=`BOOK ${roman(L)} OF THE WANDERER SAGA`;
+  $('#author').textContent=nm().toUpperCase();$('#plateName').textContent=nm();
   $('#xpbar').style.width=((H.xp-lo)/(hi-lo)*100).toFixed(1)+'%';
   $('#xptxt').textContent=`${H.xp} XP. ${hi-H.xp} more for level ${L+1}. Focus +10, walk +25.`;
   const n=Object.values(H.loot).reduce((a,b)=>a+b,0);
@@ -424,20 +463,45 @@ function renderStats(){
   renderMap();
 }
 
-function tick(){
-  const now=Date.now();
-  if(day.date!==today()){day=newDay();S.walkMs=0;S.cycle=0;S.date=today();renderStats()}
-  if(S.running){const d=Math.min(Math.max(0,now-(S.last||now)),60000);S.last=now;if(S.phase!=='walk')S.walkMs+=d;if(now>=S.endAt){finish(false);return}}
-  if(S.alert){flip=!flip;document.title=flip?'● '+alertText().t:'● Dismiss to continue · '+NAMES[S.phase]}
-  render();
-  if(now-lastSave>5000){lastSave=now;save();if(trayOn&&S.running&&Math.floor(now/1000)%15<1)setTray()}
+// book open / close
+function openBook(v){
+  if(S.alert)return;view=v;
+  for(const s of document.querySelectorAll('.pv'))s.classList.toggle('on',s.dataset.view===v);
+  for(const t of document.querySelectorAll('.tab'))t.setAttribute('aria-current',t.dataset.v===v);
+  $('#folio').textContent=`— ${FOLIO[v]} —`;
+  document.body.classList.add('open');
+}
+function closeBook(){view=null;document.body.classList.remove('open');for(const t of document.querySelectorAll('.tab'))t.setAttribute('aria-current',false)}
+for(const t of document.querySelectorAll('.tab'))t.addEventListener('click',()=>{view===t.dataset.v?closeBook():openBook(t.dataset.v)});
+document.addEventListener('click',e=>{if(view&&!e.target.closest('.pages,.modal'))closeBook()});
+
+function sizeBook(){
+  const vw=innerWidth,vh=innerHeight,hFit=(vh-80)/1.5;
+  let bw=Math.min(hFit,(vw-200)/2,560),spread=bw>=300;
+  if(!spread)bw=Math.min(hFit,vw-110,560);
+  document.documentElement.style.setProperty('--bw',Math.max(200,bw)+'px');
+  document.body.classList.toggle('spread',spread);
 }
 
-// rune ticks
+function tick(){
+  const now=Date.now();
+  if(day.date!==today()){day=newDay();renderStats()}
+  if(S.running&&now>=S.endAt){finish(false);return}
+  if(S.alert){flip=!flip;document.title=flip?'● '+alertText().t:'● Dismiss to continue · '+NAMES[S.phase]}
+  render();
+  if(now-lastSave>5000){lastSave=now;save()}
+}
+
+// cover controls
+const press=(el,fn)=>{el.addEventListener('click',e=>{e.stopPropagation();if(!view)fn()});el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn()}})};
+press($('#seal'),toggle);press($('#renew'),()=>setPhase(S.phase));press($('#turn'),()=>finish(true));
+$('#inside').addEventListener('click',e=>{e.stopPropagation();closeBook()});
+$('#burst').setAttribute('d',Array.from({length:32},(_,i)=>{const r=i%2?29:34,a=i*Math.PI/16;return(i?'L':'M')+(Math.cos(a)*r).toFixed(2)+' '+(Math.sin(a)*r).toFixed(2)}).join(' ')+'Z');
 $('#ticks').innerHTML=Array.from({length:36},(_,i)=>{const a=i*Math.PI/18,r1=110,r2=i%3?114:120,c=Math.cos(a),s=Math.sin(a);
   return`<line x1="${200+c*r1}" y1="${250+s*r1}" x2="${200+c*r2}" y2="${250+s*r2}" stroke-width="${i%3?1:2}" opacity="${i%3?.45:.8}"/>`}).join('');
 
-const keys=['focus','short','long','every','walkEvery','walkLen'];
+// settings
+const keys=['focus','short','long','every','walkNth','walkLen'];
 function fillSettings(){keys.forEach(k=>$('#s-'+k).value=cfg[k]);$('#s-vol').value=cfg.vol;$('#s-nag').checked=cfg.nag;$('#s-name').value=cfg.name}
 keys.forEach(k=>$('#s-'+k).addEventListener('change',e=>{const el=e.target,v=Math.round(Number(el.value));
   cfg[k]=Math.min(Number(el.max),Math.max(Number(el.min),isFinite(v)&&v>0?v:DEF[k]));el.value=cfg[k];
@@ -448,22 +512,17 @@ $('#s-vol').addEventListener('change',()=>{ensureAudio();chime('soft')});
 $('#s-nag').addEventListener('change',e=>{cfg.nag=e.target.checked;save()});
 $('#test').onclick=()=>{ensureAudio();chime('walk')};
 $('#defaults').onclick=()=>{cfg={...DEF,name:cfg.name};fillSettings();if(!S.running)S.remain=len(S.phase);save();render()};
-
-$('#go').onclick=()=>S.running?pause():start();
-$('#reset').onclick=()=>setPhase(S.phase);
-$('#skip').onclick=()=>finish(true);
-$('#walked').onclick=()=>{const info={};logWalk(info);raise('walk',S.phase,info,true);save();render();renderStats()};
 for(const b of document.querySelectorAll('#chips button'))b.onclick=()=>setPhase(b.dataset.p);
+$('#walked').onclick=()=>{const info={};logWalk(info);S.rests=0;S.owed=false;raise('walk',S.phase,info,true);save();render();renderStats()};
+
 document.addEventListener('pointerdown',ensureAudio,{once:true});
-document.addEventListener('visibilitychange',render);
-window.addEventListener('resize',render);
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'&&S.alert){dismiss();return}
-  if(e.code==='Space'&&!S.alert&&!/INPUT|BUTTON|SUMMARY/.test(e.target.tagName)){e.preventDefault();S.running?pause():start()}
+  if(e.key==='Escape'){if(S.alert)dismiss();else if(view)closeBook();return}
+  if(e.code==='Space'&&!S.alert&&!view&&!/INPUT|BUTTON/.test(e.target.tagName)&&!e.target.closest('[role=button]')){e.preventDefault();toggle()}
 });
+window.addEventListener('resize',sizeBook);
 
-
-fillSettings();render();renderStats();
+sizeBook();fillSettings();render();renderStats();
 if(S.alert)showAlert();
 setInterval(tick,500);
 }
