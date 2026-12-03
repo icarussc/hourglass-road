@@ -212,12 +212,12 @@ body:not(.spread) .folio{display:none}
       </defs>
       <rect width="400" height="600" fill="#2a1d4a"/>
       <image href="cover.webp" x="0" y="0" width="400" height="601" preserveAspectRatio="none"/>
-      <!-- timer ring fitted to the painted moon (center 208.7,243; radius 63) -->
-      <circle cx="208.7" cy="243" r="74" fill="none" stroke="#00000040" stroke-width="7"/>
+      <!-- timer ring fitted to the painted moon (circle fit: center 201.3,242.9; radius 68.2) -->
+      <circle cx="201.3" cy="242.9" r="76" fill="none" stroke="#00000040" stroke-width="7"/>
       <g id="ticks" stroke="#ffe9b8" stroke-linecap="round" opacity=".9"></g>
-      <circle id="prog" cx="208.7" cy="243" r="74" fill="none" stroke="var(--ph)" stroke-width="6" stroke-linecap="round" stroke-dasharray="464.96" stroke-dashoffset="0" transform="rotate(-90 208.7 243)" filter="url(#g)"/>
-      <text id="time" x="208.7" y="255" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="38" fill="#3a2410" opacity=".88">25:00</text>
-      <text id="phase" x="208.7" y="273" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="10" fill="#6b4320" opacity=".9">FOCUS</text>
+      <circle id="prog" cx="201.3" cy="242.9" r="76" fill="none" stroke="var(--ph)" stroke-width="6" stroke-linecap="round" stroke-dasharray="477.52" stroke-dashoffset="0" transform="rotate(-90 201.3 242.9)" filter="url(#g)"/>
+      <text id="time" x="201.3" y="255" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="38" fill="#3a2410" opacity=".88">25:00</text>
+      <text id="phase" x="201.3" y="273" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="10" fill="#6b4320" opacity=".9">FOCUS</text>
       <!-- the wizard: painted sprite frames swapped by phase -->
       <image id="wiz" href="art/wiz_stand.webp" x="17" y="289" width="150" height="215"/>
       <g filter="url(#wear)">
@@ -225,7 +225,7 @@ body:not(.spread) .folio{display:none}
         <text x="200" y="108" text-anchor="middle" font-family="'Cinzel Decorative',Cinzel,serif" font-weight="900" font-size="48" fill="url(#gold)" stroke="#2a0f06" stroke-width="3.5" paint-order="stroke">ROAD</text>
         <text id="bookline" x="200" y="131" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="11" fill="#ffe9b8" stroke="#1a0c20" stroke-width="2.5" paint-order="stroke" letter-spacing="2">BOOK I OF THE WANDERER SAGA</text>
         <text x="28" y="32" font-family="Cinzel,serif" font-weight="700" font-size="10" fill="#ffe9b8" opacity=".85" letter-spacing="2">FANTASY</text>
-        <text x="372" y="32" text-anchor="end" font-family="Cinzel,serif" font-weight="700" font-size="11" fill="#ffe9b8" opacity=".9"><title>Version 13</title>$4.13</text>
+        <text x="372" y="32" text-anchor="end" font-family="Cinzel,serif" font-weight="700" font-size="11" fill="#ffe9b8" opacity=".9"><title>Version 14</title>$4.14</text>
         <text id="tag" x="214" y="538" text-anchor="middle" font-family="'Crimson Pro',serif" font-style="italic" font-weight="600" font-size="14" fill="#ffe9b8" stroke="#140a14" stroke-width="3.2" paint-order="stroke">“Ready when you are, friend.”</text>
         <text id="author" x="214" y="569" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="17" letter-spacing="3" fill="url(#gold)" stroke="#2a0f06" stroke-width="2.5" paint-order="stroke">PIP</text>
       </g>
@@ -417,7 +417,7 @@ function winTitle(rem,L){const t=fmt(rem);return S.running?`${t} · ${NAMES[S.ph
 function render(){
   const rem=remNow(),L=len(S.phase),t=fmt(rem);
   $('#time').textContent=t;$('#phase').textContent=NAMES[S.phase].toUpperCase();
-  $('#prog').style.strokeDashoffset=String(464.96*(1-rem/L));
+  $('#prog').style.strokeDashoffset=String(477.52*(1-rem/L));
   setPose();
   document.body.dataset.phase=S.phase;const cv=$('#cover');cv.dataset.phase=S.phase;cv.dataset.state=S.alert?'alert':S.running?'run':'idle';
   $('#sealTxt').textContent=S.running?'PAUSE':rem<L?'RESUME':'BEGIN';
@@ -508,8 +508,8 @@ function tick(){
 const press=(el,fn)=>{el.addEventListener('click',e=>{e.stopPropagation();if(!view)fn()});el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn()}})};
 press($('#seal'),toggle);press($('#renew'),()=>setPhase(S.phase));press($('#turn'),()=>finish(true));
 $('#inside').addEventListener('click',e=>{e.stopPropagation();closeBook()});
-$('#ticks').innerHTML=Array.from({length:36},(_,i)=>{const a=i*Math.PI/18,r1=82,r2=i%3?85:90,c=Math.cos(a),s=Math.sin(a);
-  return`<line x1="${208.7+c*r1}" y1="${243+s*r1}" x2="${208.7+c*r2}" y2="${243+s*r2}" stroke-width="${i%3?1:2}" opacity="${i%3?.45:.8}"/>`}).join('');
+$('#ticks').innerHTML=Array.from({length:36},(_,i)=>{const a=i*Math.PI/18,r1=84,r2=i%3?87:92,c=Math.cos(a),s=Math.sin(a);
+  return`<line x1="${201.3+c*r1}" y1="${242.9+s*r1}" x2="${201.3+c*r2}" y2="${242.9+s*r2}" stroke-width="${i%3?1:2}" opacity="${i%3?.45:.8}"/>`}).join('');
 
 // settings
 const keys=['focus','short','long','every','walkNth','walkLen'];
