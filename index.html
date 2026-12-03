@@ -113,11 +113,12 @@ body.open:not(.spread) .cover{transform:rotateY(-95deg);opacity:0;pointer-events
 .ctl:hover{filter:brightness(1.18) drop-shadow(0 0 6px #fff6)}
 /* sticky notes */
 .tab{position:absolute;z-index:0;left:calc(100% - 22px);width:106px;height:58px;border:0;padding:6px 0 0 30px;text-align:left;cursor:pointer;
-  font:700 22px/1 Caveat,cursive;color:#3a2a12;background:center/100% 100% no-repeat;transition:transform .25s}
+  font:600 22px/1 Caveat,cursive;color:#3a2a12b0;text-shadow:0 0 .4px #3a2a1255;background:center/100% 100% no-repeat;transition:transform .25s}
 .tab:hover{transform:translateX(5px) rotate(var(--r))}
 .tab{transform:rotate(var(--r));clip-path:inset(-10px -10px -10px 22px)}
 .tab[aria-current=true]{clip-path:none}
 .t-set{clip-path:inset(-10px -10px 14px -10px)}.t-set[aria-current=true]{clip-path:none}
+.tab[aria-current=true]{z-index:5}
 .tab[aria-current=true]{transform:translateX(-16px) rotate(var(--r))}
 .t-hero{top:10%;background-image:url(art/note_y.webp);--r:2deg}
 .t-map{top:26%;background-image:url(art/note_g.webp);--r:-2deg}
@@ -272,7 +273,7 @@ body[data-hero=sorceress] #wizlit,body[data-hero=sorceress] #bloom{animation:orb
         <text x="200" y="90" text-anchor="middle" font-family="'Cinzel Decorative',Cinzel,serif" font-weight="900" font-size="42" fill="url(#gold)" stroke="#2a0f06" stroke-width="3.5" paint-order="stroke">ROAD</text>
         <text id="bookline" x="200" y="107" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="10" fill="#ffe9b8" stroke="#1a0c20" stroke-width="2.5" paint-order="stroke" letter-spacing="2">BOOK I OF THE WANDERER SAGA</text>
         <text x="28" y="25" font-family="Cinzel,serif" font-weight="700" font-size="10" fill="#ffe9b8" opacity=".85" letter-spacing="2">FANTASY</text>
-        <text x="372" y="25" text-anchor="end" font-family="Cinzel,serif" font-weight="700" font-size="11" fill="#ffe9b8" opacity=".9"><title>Version 22</title>$4.22</text>
+        <text x="372" y="25" text-anchor="end" font-family="Cinzel,serif" font-weight="700" font-size="11" fill="#ffe9b8" opacity=".9"><title>Version 23</title>$4.23</text>
         <text id="tag" x="200" y="538" text-anchor="middle" font-family="'Crimson Pro',serif" font-style="italic" font-weight="600" font-size="14" fill="#ffe9b8" stroke="#140a14" stroke-width="3.2" paint-order="stroke">“Ready when you are, friend.”</text>
         <text id="author" x="200" y="569" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="17" letter-spacing="3" fill="url(#gold)" stroke="#2a0f06" stroke-width="2.5" paint-order="stroke">PIP</text>
       </g>
@@ -280,10 +281,8 @@ body[data-hero=sorceress] #wizlit,body[data-hero=sorceress] #bloom{animation:orb
       <!-- award seal: start / pause -->
       <g id="seal" class="ctl" role="button" tabindex="0" aria-label="Start or pause" transform="translate(332 474)" filter="url(#ds)"><g>
         <title>Start / pause</title>
-        <image href="art/seal.webp" x="-38" y="-37" width="76" height="74"/>
-        <g filter="url(#wear)" opacity=".85"><path id="icPlay" d="M-6 -12 L10 -3 L-6 6Z" fill="#4a2a06"/>
-        <g id="icPause" fill="#4a2a06"><rect x="-8" y="-12" width="5" height="17" rx="1"/><rect x="3" y="-12" width="5" height="17" rx="1"/></g>
-        <text id="sealTxt" y="16" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="7.5" fill="#4a2a06" letter-spacing="1">BEGIN</text></g>
+        <image id="icPlay" href="art/seal_play.webp" x="-38" y="-38" width="76" height="76"/>
+        <image id="icPause" href="art/seal_pause.webp" x="-38" y="-38" width="76" height="76"/>
       </g></g>
       <!-- library label: renew = reset -->
       <g id="renew" class="ctl" role="button" tabindex="0" aria-label="Reset this phase" transform="translate(294 31) rotate(5)" filter="url(#ds)">
@@ -579,7 +578,6 @@ function render(){
   $('#prog').style.strokeDashoffset=String((+$('#prog').dataset.c||446.11)*(1-rem/L));
   applyBook();setPose();
   document.body.dataset.phase=S.phase;const cv=$('#cover');cv.dataset.phase=S.phase;cv.dataset.state=S.alert?'alert':S.running?'run':'idle';
-  $('#sealTxt').textContent=S.running?'PAUSE':rem<L?'RESUME':'BEGIN';
   $('#runhead').textContent=`The Hourglass Road · ${t} · ${NAMES[S.phase]}`;
   for(const b of document.querySelectorAll('#chips button'))b.setAttribute('aria-pressed',b.dataset.p===S.phase);
   const k=restsToWalk(),N=cfg.walkNth;
