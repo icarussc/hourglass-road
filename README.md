@@ -4,6 +4,6 @@ A Pomodoro timer where every third rest is a walk, styled as an 80s fantasy pape
 
 Live: https://icarussc.github.io/hourglass-road/
 
-The countdown shows in the browser tab and window title. Progress is saved per browser (localStorage). The cover price is always $4; the cents are the version number ($4.15 = v15).
+The countdown shows in the browser tab and window title. Progress is saved per browser (localStorage). The cover price is always $4; the cents are the version number ($4.16 = v16).
 
 All art (cover, wizard sprites, seal, library label, sticky notes, character sheet, maps, relics, endpaper) generated with ChatGPT image generation, directed by Claude.
