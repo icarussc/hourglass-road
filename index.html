@@ -135,7 +135,15 @@ body:not(.spread) .folio{display:none}
 /* motion */
 #wiz{transform-box:fill-box;transform-origin:50% 100%;animation:breathe 4s ease-in-out infinite}
 @keyframes breathe{50%{transform:scaleY(.988)}}
-[data-state=run][data-phase=walk] #wiz{animation:bob .42s ease-in-out infinite alternate}
+/* walking: the party leaves the foreground and is seen small, far off in the scene */
+#wiz,#compsB,#compsF{transition:opacity .9s ease}
+#far{opacity:0;transition:opacity .9s ease;pointer-events:none}
+body.away #wiz,body.away #compsB,body.away #compsF{opacity:0}
+body.away #far{opacity:1}
+#far image{filter:saturate(.78) brightness(.92) contrast(.95)}
+#far .bob{transform-box:fill-box;transform-origin:50% 100%;animation:fbob .42s ease-in-out infinite alternate}
+body.away:not(.moving) #far .bob{animation:none}
+@keyframes fbob{to{transform:translateY(-.6px)}}
 @keyframes bob{to{transform:translateY(-2.5px)}}
 [data-state=alert] #wiz{animation:glow 1.1s ease-in-out infinite}
 @keyframes glow{50%{filter:drop-shadow(0 0 6px var(--ph)) drop-shadow(0 0 2px #fff) brightness(1.12)}}
@@ -239,8 +247,10 @@ body[data-hero=sorceress] #wizlit,body[data-hero=sorceress] #bloom{animation:orb
       <g id="compsB"></g>
       <g id="light" aria-hidden="true">
         <radialGradient id="lg" cx=".5" cy=".5" r=".5"><stop id="lg0" offset="0" stop-color="#ffcf7a" stop-opacity=".9"/><stop id="lg1" offset=".35" stop-color="#ffcf7a" stop-opacity=".35"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient>
-        <radialGradient id="dusk" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".45" stop-color="#0a0614" stop-opacity=".05"/><stop offset="1" stop-color="#0a0614" stop-opacity=".42"/></radialGradient>
-        <rect id="duskr" x="0" y="300" width="400" height="300" fill="url(#dusk)"/>
+        <radialGradient id="dusk" gradientUnits="userSpaceOnUse" cx="100" cy="400" r="320"><stop offset="0" stop-color="#0a0614" stop-opacity="0"/><stop offset=".18" stop-color="#0a0614" stop-opacity=".04"/><stop offset="1" stop-color="#0a0614" stop-opacity=".36"/></radialGradient>
+        <linearGradient id="duskfade" x1="0" y1="0" x2="0" y2="1"><stop offset=".42" stop-color="#fff" stop-opacity="0"/><stop offset=".62" stop-color="#fff" stop-opacity="1"/></linearGradient>
+        <mask id="duskm" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="601"><rect width="400" height="601" fill="url(#duskfade)"/></mask>
+        <rect id="duskr" x="0" y="0" width="400" height="601" fill="url(#dusk)" mask="url(#duskm)"/>
         <ellipse id="pool" cx="95" cy="478" rx="70" ry="11" fill="url(#lg)" class="add"/>
       </g>
       <image id="wiz" href="art/wiz_stand.webp" x="27.5" y="284.5" width="135" height="193.5"/>
@@ -250,12 +260,13 @@ body[data-hero=sorceress] #wizlit,body[data-hero=sorceress] #bloom{animation:orb
         <g id="motes" class="add"></g>
       </g>
       <g id="compsF"></g>
+      <g id="far" aria-hidden="true"></g>
       <g filter="url(#wear)">
         <text x="200" y="50" text-anchor="middle" font-family="'Cinzel Decorative',Cinzel,serif" font-weight="900" font-size="26" fill="url(#gold)" stroke="#2a0f06" stroke-width="3" paint-order="stroke">THE HOURGLASS</text>
         <text x="200" y="90" text-anchor="middle" font-family="'Cinzel Decorative',Cinzel,serif" font-weight="900" font-size="42" fill="url(#gold)" stroke="#2a0f06" stroke-width="3.5" paint-order="stroke">ROAD</text>
         <text id="bookline" x="200" y="107" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="10" fill="#ffe9b8" stroke="#1a0c20" stroke-width="2.5" paint-order="stroke" letter-spacing="2">BOOK I OF THE WANDERER SAGA</text>
         <text x="28" y="25" font-family="Cinzel,serif" font-weight="700" font-size="10" fill="#ffe9b8" opacity=".85" letter-spacing="2">FANTASY</text>
-        <text x="372" y="25" text-anchor="end" font-family="Cinzel,serif" font-weight="700" font-size="11" fill="#ffe9b8" opacity=".9"><title>Version 17</title>$4.17</text>
+        <text x="372" y="25" text-anchor="end" font-family="Cinzel,serif" font-weight="700" font-size="11" fill="#ffe9b8" opacity=".9"><title>Version 18</title>$4.18</text>
         <text id="tag" x="214" y="538" text-anchor="middle" font-family="'Crimson Pro',serif" font-style="italic" font-weight="600" font-size="14" fill="#ffe9b8" stroke="#140a14" stroke-width="3.2" paint-order="stroke">“Ready when you are, friend.”</text>
         <text id="author" x="214" y="569" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="17" letter-spacing="3" fill="url(#gold)" stroke="#2a0f06" stroke-width="2.5" paint-order="stroke">PIP</text>
       </g>
@@ -343,6 +354,35 @@ const BOOKS=[
  {img:'cover4.webp',c:[198.4,181.7],r:58,ink:'#3a1408',sub:'#5a2410',feet:476,wx:110,comps:[['hound',42,0,'b'],['owl',180,0,'f'],['dwarf',242,0,'f']]},
  {img:'cover5.webp',c:[193.0,176.0],r:52,ink:'#fff4e0',sub:'#e8dcff',stroke:'#1a1040',feet:480,wx:112,comps:[['hound',58,6,'b'],['owl',22,0,'f'],['dwarf',178,0,'f'],['dragon',250,0,'f']]}];
 const JOIN=[null,'owl','hound','dwarf','dragon'];
+const FAR=[
+ {h:19,pts:[[96,405],[130,402],[170,400],[215,398],[255,399],[292,403]]},
+ {h:17,pts:[[150,402],[185,396],[220,394],[255,393],[288,394]]},
+ {h:19,pts:[[112,393],[150,390],[190,388],[232,387],[276,390],[300,393]]},
+ {h:17,pts:[[88,393],[130,388],[170,383],[212,380],[255,383]]},
+ {h:15,pts:[[138,349],[176,346],[214,344],[252,342],[286,340]]}];
+const TRAIL={owl:{gap:6,dy:-7,fly:1},hound:{gap:12},dwarf:{gap:19},dragon:{gap:26}};
+function along(pts,t){// point at fraction t of the polyline's length
+  const seg=[];let tot=0;for(let i=1;i<pts.length;i++){const d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);seg.push(d);tot+=d}
+  let want=Math.max(0,Math.min(1,t))*tot;for(let i=0;i<seg.length;i++){if(want<=seg[i]||i===seg.length-1){const f=seg[i]?Math.min(1,want/seg[i]):0;
+    return[pts[i][0]+(pts[i+1][0]-pts[i][0])*f,pts[i][1]+(pts[i+1][1]-pts[i][1])*f,tot]}want-=seg[i]}return[...pts[0],tot]}
+function renderFar(){
+  const away=S.phase==='walk'&&!S.alert&&(S.running||remNow()<len('walk'));
+  document.body.classList.toggle('away',away);document.body.classList.toggle('moving',away&&S.running);
+  if(!away)return;
+  const bi=bookIdx(),F=FAR[bi],t=1-remNow()/len('walk'),g=$('#far'),NS='http://www.w3.org/2000/svg';
+  if(g.dataset.book!==bi+pre()){g.dataset.book=bi+pre();g.textContent='';
+    const mk=(id,href)=>{const w=document.createElementNS(NS,'g');w.setAttribute('class','bob');const im=document.createElementNS(NS,'image');im.id=id;im.setAttribute('href',href);w.appendChild(im);g.appendChild(w);return im};
+    for(const c of BOOKS[bi].comps.map(c=>c[0]).sort((a,b)=>TRAIL[b].gap-TRAIL[a].gap))mk('far_'+c,`art/comp_${c}.webp`);
+    mk('far_hero',`art/${pre()}_walk1.webp`)}
+  const tot0=along(F.pts,0)[2],gmax=Math.max(0,...BOOKS[bi].comps.map(c=>TRAIL[c[0]].gap))*F.h/17/tot0,tt=gmax+t*(1-gmax);
+  const[hx,hy,tot]=along(F.pts,tt),sc=F.h/175*(1-.15*t);
+  const put=(im,x,y,w,h)=>{im.setAttribute('x',(x-w/2).toFixed(2));im.setAttribute('y',(y-h).toFixed(2));im.setAttribute('width',w.toFixed(2));im.setAttribute('height',h.toFixed(2))};
+  const hero=$('#far_hero');hero.setAttribute('href',`art/${pre()}_walk${walkFrame?2:1}.webp`);
+  // sprite canvas is 150x215 units with the figure ~175 tall, feet on the bottom edge
+  put(hero,hx,hy,150*sc,215*sc);
+  for(const c of BOOKS[bi].comps.map(c=>c[0])){const T=TRAIL[c],C=COMP[c],[cx,cy]=along(F.pts,tt-T.gap*sc*175/17/tot),im=$('#far_'+c);
+    put(im,cx,cy+(T.fly?T.dy*sc*10+Math.sin(Date.now()/260)*.6:0),C.w*sc,C.h*sc)}
+}
 const hero=()=>HEROES[cfg.hero]?cfg.hero:'wizard';
 const pre=()=>HEROES[hero()].pre;
 for(const h of Object.values(HEROES))for(const p of POSES){const i=new Image();i.src=`art/${h.pre}_${p}.webp`}
@@ -371,7 +411,7 @@ function applyBook(){
   $('#lg0').setAttribute('stop-color',Lh.core);for(const st of document.querySelectorAll('#lg stop'))if(st.id!=='lg0')st.setAttribute('stop-color',Lh.col);
   const bl=$('#bloom');bl.setAttribute('cx',lx);bl.setAttribute('cy',ly);bl.setAttribute('r',Lh.bloom);
   const pl=$('#pool');pl.setAttribute('cx',B.wx+18);pl.setAttribute('cy',B.feet-1);
-  const du=$('#duskr');du.setAttribute('y',ly-260);du.setAttribute('x',lx-260);du.setAttribute('width',520);du.setAttribute('height',520);
+  const du=$('#dusk');du.setAttribute('cx',lx);du.setAttribute('cy',ly);
   $('#motes').innerHTML=Array.from({length:7},(_,i)=>{const dx=((i*37)%17-8);return`<circle class="mote" cx="${(lx+dx*.6).toFixed(1)}" cy="${(ly-2).toFixed(1)}" r="${(.7+(i%3)*.35).toFixed(2)}" fill="${Lh.motes}" style="--dx:${dx}px;animation-delay:${(i*.53).toFixed(2)}s"/>`}).join('');
   for(const k of['B','F']){const g=$('#comps'+k);g.textContent='';
     for(const[n,x,dy,layer]of B.comps){if(layer.toUpperCase()!==k)continue;const c=COMP[n],im=document.createElementNS(NS,'image');
@@ -514,8 +554,9 @@ function poseFor(){
   if(S.phase==='walk')return walkFrame?'walk2':'walk1';
   return'rest';
 }
-function setPose(){const p=poseFor();if(p!==curPose){curPose=p;$('#wiz').setAttribute('href',`art/${pre()}_${p}.webp`)}}
+function setPose(){const p=poseFor();if(p!==curPose){curPose=p;$('#wiz').setAttribute('href',`art/${pre()}_${p}.webp`)}renderFar()}
 setInterval(()=>{if(S.running&&S.phase==='walk'&&!S.alert){walkFrame^=1;setPose()}},420);
+for(const h of Object.values(HEROES))for(const c of['comp_owl','comp_hound','comp_dwarf','comp_dragon']){const i=new Image();i.src=`art/${c}.webp`}
 function renderMap(){
   const{ch,pos}=where(H.walked),ri=ch%REG.length,r=REG[ri],road=ROADS[ri];
   $('#chap').textContent=`Chapter ${ch+1}: ${r[0]}`;
