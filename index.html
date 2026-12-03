@@ -16,9 +16,15 @@
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 body[data-phase=short]{--ph:#f2a33a}body[data-phase=long]{--ph:#ef7a4e}body[data-phase=walk]{--ph:#ffd36b}
 *{box-sizing:border-box;min-width:0}
-html{background:#120c08}
+html{background:#8a8070}
+/* the book lies on a real tabletop: a photo of a library table, break-room table or office desk */
 body{margin:0;min-height:100vh;display:grid;place-items:center;overflow:hidden;font:17px/1.5 "Crimson Pro",Georgia,serif;color:var(--ink);
-  background:radial-gradient(ellipse 70% 60% at 50% 42%,#4a3322 0%,#2a1d14 45%,#120c08 100%),repeating-linear-gradient(92deg,#ffffff05 0 2px,transparent 2px 9px)}
+  background:#8a8070 url(art/desk_library.webp) center/cover no-repeat}
+body[data-desk=breakroom]{background-image:url(art/desk_breakroom.webp);background-color:#7d8682}
+body[data-desk=office]{background-image:url(art/desk_office.webp);background-color:#d8d3cb}
+/* a soft contact shadow so the paperback rests on the surface rather than floating */
+.stage::before{content:"";position:absolute;left:-2%;right:-3%;top:1.5%;bottom:-2.5%;border-radius:12px;z-index:-1;pointer-events:none;
+  background:#000;filter:blur(18px);opacity:.38;transform:translate(10px,14px)}
 h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;line-height:1.1;margin:0;text-wrap:balance}
 .stage{position:relative;width:var(--bw);height:calc(var(--bw)*1.5);perspective:2400px;transition:transform .8s cubic-bezier(.6,.05,.3,1);margin:44px 0 20px}
 body.open.spread .stage{transform:translateX(calc(var(--bw)/2))}
@@ -212,6 +218,7 @@ body[data-hero=sorceress] #wizlit,body[data-hero=sorceress] #bloom{animation:orb
         <label for="s-walkLen">Walk length (min)</label><input id="s-walkLen" type="number" min="2" max="60">
         <label for="s-vol">Chime volume</label><input id="s-vol" type="range" min="0" max="100">
         <label for="s-nag">Chime again each minute until dismissed</label><input id="s-nag" type="checkbox">
+        <label for="s-desk">Reading at</label><select id="s-desk" style="font:16px 'Crimson Pro',serif;min-height:40px;border-radius:8px;border:1px solid var(--rule);background:#fff6;color:var(--ink)"><option value="library">the school library</option><option value="breakroom">the break room</option><option value="office">my desk</option></select>
       </div>
       <div class="row"><button id="test">Test chime</button><button id="defaults">Restore defaults</button></div>
       <p class="small">Progress is saved in this browser only.</p>
@@ -266,7 +273,7 @@ body[data-hero=sorceress] #wizlit,body[data-hero=sorceress] #bloom{animation:orb
         <text x="200" y="90" text-anchor="middle" font-family="'Cinzel Decorative',Cinzel,serif" font-weight="900" font-size="42" fill="url(#gold)" stroke="#2a0f06" stroke-width="3.5" paint-order="stroke">ROAD</text>
         <text id="bookline" x="200" y="107" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="10" fill="#ffe9b8" stroke="#1a0c20" stroke-width="2.5" paint-order="stroke" letter-spacing="2">BOOK I OF THE WANDERER SAGA</text>
         <text x="28" y="25" font-family="Cinzel,serif" font-weight="700" font-size="10" fill="#ffe9b8" opacity=".85" letter-spacing="2">FANTASY</text>
-        <text x="372" y="25" text-anchor="end" font-family="Cinzel,serif" font-weight="700" font-size="11" fill="#ffe9b8" opacity=".9"><title>Version 18</title>$4.18</text>
+        <text x="372" y="25" text-anchor="end" font-family="Cinzel,serif" font-weight="700" font-size="11" fill="#ffe9b8" opacity=".9"><title>Version 19</title>$4.19</text>
         <text id="tag" x="214" y="538" text-anchor="middle" font-family="'Crimson Pro',serif" font-style="italic" font-weight="600" font-size="14" fill="#ffe9b8" stroke="#140a14" stroke-width="3.2" paint-order="stroke">“Ready when you are, friend.”</text>
         <text id="author" x="214" y="569" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="17" letter-spacing="3" fill="url(#gold)" stroke="#2a0f06" stroke-width="2.5" paint-order="stroke">PIP</text>
       </g>
@@ -297,7 +304,6 @@ body[data-hero=sorceress] #wizlit,body[data-hero=sorceress] #bloom{animation:orb
         <path d="M338 600 L400 538 V600Z" fill="#140d0a"/>
         <image href="art/dogear.webp" x="338" y="538" width="62" height="62" preserveAspectRatio="none" clip-path="url(#fold)" transform="rotate(180 369 569)"/>
         <path d="M338 600 L400 538 L345 545Z" fill="none" stroke="#5a3a1a" stroke-opacity=".5" stroke-width=".8"/>
-        <path d="M359 575 l9 -9 m-7 0 h7 v7" fill="none" stroke="#5a3a1a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
       </g>
     </svg>
     </div>
@@ -632,7 +638,8 @@ $('#inside').addEventListener('click',e=>{e.stopPropagation();closeBook()});
 
 // settings
 const keys=['focus','short','long','every','walkNth','walkLen'];
-function fillSettings(){keys.forEach(k=>$('#s-'+k).value=cfg[k]);$('#s-vol').value=cfg.vol;$('#s-nag').checked=cfg.nag;$('#s-name').value=cfg.name}
+function fillSettings(){keys.forEach(k=>$('#s-'+k).value=cfg[k]);$('#s-vol').value=cfg.vol;$('#s-nag').checked=cfg.nag;$('#s-name').value=cfg.name;$('#s-desk').value=cfg.desk||'library';document.body.dataset.desk=cfg.desk||'library'}
+$('#s-desk').addEventListener('change',e=>{cfg.desk=e.target.value;document.body.dataset.desk=cfg.desk;save()});
 keys.forEach(k=>$('#s-'+k).addEventListener('change',e=>{const el=e.target,v=Math.round(Number(el.value));
   cfg[k]=Math.min(Number(el.max),Math.max(Number(el.min),isFinite(v)&&v>0?v:DEF[k]));el.value=cfg[k];
   if(!S.running)S.remain=len(S.phase);save();render()}));
@@ -641,7 +648,7 @@ $('#s-vol').addEventListener('input',e=>{cfg.vol=Number(e.target.value);save()})
 $('#s-vol').addEventListener('change',()=>{ensureAudio();chime('soft')});
 $('#s-nag').addEventListener('change',e=>{cfg.nag=e.target.checked;save()});
 $('#test').onclick=()=>{ensureAudio();chime('walk')};
-$('#defaults').onclick=()=>{cfg={...DEF,name:cfg.name,hero:cfg.hero};fillSettings();if(!S.running)S.remain=len(S.phase);save();render()};
+$('#defaults').onclick=()=>{cfg={...DEF,name:cfg.name,hero:cfg.hero,desk:cfg.desk};fillSettings();if(!S.running)S.remain=len(S.phase);save();render()};
 for(const b of document.querySelectorAll('#chips button'))b.onclick=()=>setPhase(b.dataset.p);
 for(const b of document.querySelectorAll('.pick button'))b.onclick=()=>{cfg.hero=b.dataset.hero;save();render();renderStats()};
 $('#walked').onclick=()=>{const info={};logWalk(info);S.rests=0;S.owed=false;raise('walk',S.phase,info,true);save();render();renderStats()};
