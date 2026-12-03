@@ -34,6 +34,39 @@ body.open.spread .stage{transform:translateX(calc(var(--bw)/2))}
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .15 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
     radial-gradient(ellipse 85% 80% at 52% 48%,#efdfb8 0%,#ead6a9 55%,#dfc48f 88%,#d2b47c 100%);
   box-shadow:2px 1px 0 #d6c294,4px 2px 0 #c9b483,6px 3px 0 #bba571,0 24px 50px -12px #000e}
+/* page turning: a leaf swings about the spine; the facing (left) page is the back of the last leaf turned */
+:root{--paperbg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .15 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse 85% 80% at 52% 48%,#efdfb8 0%,#ead6a9 55%,#dfc48f 88%,#d2b47c 100%)}
+.leaf{position:absolute;inset:0;z-index:7;transform-origin:left center;transform-style:preserve-3d;pointer-events:none;transition:transform .75s cubic-bezier(.45,.05,.3,1)}
+.leaf>.lf,.leaf>.lb{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:var(--paperbg)}
+.leaf>.lf{border-radius:2px 8px 8px 2px}
+.leaf>.lb{transform:rotateY(180deg);border-radius:8px 2px 2px 8px}
+.leaf>.lf::after,.leaf>.lb::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:9;opacity:0;transition:opacity .37s ease;
+  background:linear-gradient(90deg,#3a220c55,transparent 35%,#fff2 70%,#3a220c33)}
+.leaf.mid>.lf::after,.leaf.mid>.lb::after{opacity:1}
+body.turning .pages .pv{transition:none}
+.leaf .pv{opacity:1!important;visibility:visible!important;transition:none!important}
+.lfol{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-style:italic;color:var(--muted);font-size:14px}
+.verso{position:absolute;top:0;bottom:0;right:100%;width:100%;z-index:4;border-radius:8px 2px 2px 8px;background:var(--paperbg);
+  box-shadow:-2px 1px 0 #d6c294,-4px 2px 0 #c9b483,0 24px 50px -12px #000c;opacity:0;visibility:hidden;transition:opacity .2s}
+.verso::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(270deg,#3a220c40 0,#3a220c14 3.5%,transparent 9%)}
+body.open.spread.hasverso .verso{opacity:1;visibility:visible}
+.vs{position:absolute;inset:0;padding:40px 9% 34px 8%;font:16px/1.5 "Crimson Pro",Georgia,serif;color:#2a1c10;overflow:hidden}
+.vs h3{font:700 15px Cinzel,serif;letter-spacing:.14em;text-align:center;margin:6px 0 14px}
+.vs .rh{position:absolute;top:12px;left:0;right:0;text-align:center;font:700 11px Cinzel,serif;letter-spacing:.08em;color:var(--muted)}
+.vs .fol{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-style:italic;color:var(--muted);font-size:14px}
+.vs p{margin:0 0 .6em;text-indent:1.4em;text-align:justify;hyphens:auto}
+.vs .orn{text-align:center;font-size:22px;color:#6b5232;margin:.6em 0}
+.vs .end{text-align:center;font:italic 15px "Crimson Pro",serif;color:#6b5232}
+.vs .ld{display:flex;gap:4px;align-items:baseline;font-size:15px;line-height:1.55}
+.vs .ld i{flex:1;border-bottom:1.5px dotted #6b523288;transform:translateY(-4px)}
+.vs .pc{font:600 17px Caveat,cursive;color:#45403acc;margin-left:6px}
+.vs .cols{columns:2;column-gap:18px;font-size:13.5px;line-height:1.45}
+.vs .cols div{break-inside:avoid}
+.vs .box{border:1.5px solid #6b5232aa;border-radius:3px;padding:8px 10px;margin-bottom:10px;position:relative}
+.vs .box b{font:700 11px Cinzel,serif;letter-spacing:.1em;color:#6b5232;display:block;margin-bottom:4px}
+.vs .rule{border-bottom:1px solid #6b523255;height:1.55em}
+@media(prefers-reduced-motion:reduce){.leaf{transition:none}}
 /* gutter shadow and a soft vertical crease, the way a cracked paperback spine shows on every page */
 .pages::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;border-radius:inherit;
   background:linear-gradient(90deg,#3a220c40 0,#3a220c14 3.5%,transparent 9%)}
@@ -230,6 +263,7 @@ body[data-hero=sorceress] #wizlit,body[data-hero=sorceress] #bloom{animation:orb
     <button class="tab t-set" data-v="set" aria-label="Open settings">Settings</button>
   </div>
 
+  <div class="verso" id="verso" aria-hidden="true"></div>
   <div class="cover" id="cover" data-phase="focus" data-state="idle">
     <div class="front">
     <svg viewBox="0 0 400 600" aria-label="Book cover timer">
@@ -273,7 +307,7 @@ body[data-hero=sorceress] #wizlit,body[data-hero=sorceress] #bloom{animation:orb
         <text x="200" y="90" text-anchor="middle" font-family="'Cinzel Decorative',Cinzel,serif" font-weight="900" font-size="42" fill="url(#gold)" stroke="#2a0f06" stroke-width="3.5" paint-order="stroke">ROAD</text>
         <text id="bookline" x="200" y="107" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="10" fill="#ffe9b8" stroke="#1a0c20" stroke-width="2.5" paint-order="stroke" letter-spacing="2">BOOK I OF THE WANDERER SAGA</text>
         <text x="28" y="25" font-family="Cinzel,serif" font-weight="700" font-size="10" fill="#ffe9b8" opacity=".85" letter-spacing="2">FANTASY</text>
-        <text x="372" y="25" text-anchor="end" font-family="Cinzel,serif" font-weight="700" font-size="11" fill="#ffe9b8" opacity=".9"><title>Version 24</title>$4.24</text>
+        <text x="372" y="25" text-anchor="end" font-family="Cinzel,serif" font-weight="700" font-size="11" fill="#ffe9b8" opacity=".9"><title>Version 25</title>$4.25</text>
         <text id="tag" x="200" y="538" text-anchor="middle" font-family="'Crimson Pro',serif" font-style="italic" font-weight="600" font-size="14" fill="#ffe9b8" stroke="#140a14" stroke-width="3.2" paint-order="stroke">“Ready when you are, friend.”</text>
         <text id="author" x="200" y="569" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="17" letter-spacing="3" fill="url(#gold)" stroke="#2a0f06" stroke-width="2.5" paint-order="stroke">PIP</text>
       </g>
@@ -476,9 +510,10 @@ const nm=()=>heroName();
 function fitText(el,max){// shrink the type (never squash it) until the line fits between the library sticker and the dog-ear
   const base=+el.dataset.fs||+el.getAttribute('font-size');el.dataset.fs=base;el.setAttribute('font-size',base);
   try{const w=el.getComputedTextLength();if(w>max)el.setAttribute('font-size',Math.max(8,base*max/w).toFixed(2))}catch(e){}}
+var coverAuthor='';
 function dressCover(){// called once per load and whenever a new book begins
   const au=$('#author'),tg=$('#tag');
-  au.textContent=rnd(AUTHORS).toUpperCase();tg.textContent=rnd(BLURBS);
+  coverAuthor=rnd(AUTHORS);au.textContent=coverAuthor.toUpperCase();tg.textContent=rnd(BLURBS);
   tg.setAttribute('y',540);tg.dataset.fs=15;
   fitText(au,320);fitText(tg,330);
   scribble();// the inside-cover inscription changes on the same cycle
@@ -655,17 +690,69 @@ function scribble(){
   im.style.left=r(8,22)+'%';im.style.top=r(7,30)+'%';im.style.width=r(52,68)+'%';
   im.style.transform=`rotate(${r(-7,4).toFixed(1)}deg)`;
 }
+const ORDER=['hero','map','loot','set'],VFOL={hero:'ii',map:'vi',loot:'x',set:'xiii'};
+let turning=false;
+const tc=t=>t.toLowerCase().replace(/(^|[\s\-.'(])\w/g,m=>m.toUpperCase());
+const BOOK_TITLES=['The Wolf at the Laundromat','Spiderfall','The Glass Mule','Shadows over Pemberton','The Ninth Teakettle','Crown of Ages',
+ 'The Dragon Who Owed Money','A Sword for Tuesday','The Lost Accountant of Ys','Moonrust','The Long Lunch of Lord Vex','Thornwick Pass',
+ 'Daughters of the Damp Tower','The Hollow Kettle','Ashes of Spring','The Grumbling Gate'];
+const BIOS=[' lives in a lighthouse with three cats and an unreasonable number of maps.',' worked for many years in municipal drainage before turning to sorcery, of a kind.',
+ ' was born under a comet and has been late for things ever since.',' divides their time between Ohio and the Ninefold Realms.',
+ ' once fought a goose. The goose won. This is their eleventh novel.',' is currently at work on the final volume of the trilogy, which will be the fourth.'];
+const seeded=k=>{let h=0;for(const c of k)h=(h*31+c.charCodeAt(0))|0;return()=>((h=(h*1103515245+12345)|0)>>>1)/2147483648};
+function versoHTML(v){
+  const fol=`<div class="fol">— ${VFOL[v]} —</div>`,rh=`<div class="rh">${nm()}</div>`;
+  if(v==='hero')return`${rh}<h3>EQUIPMENT &amp; NOTES</h3>
+    <div class="box"><b>SPELLS KNOWN</b>${'<div class="rule"></div>'.repeat(4)}</div>
+    <div class="box"><b>COIN</b><div class="rule"></div></div>
+    <div class="box"><b>NOTES</b>${'<div class="rule"></div>'.repeat(6)}</div>${fol}`;
+  if(v==='map'){const{ch,pos}=where(H.walked),r=REG[ch%REG.length],here=r[1][pos],next=r[1][Math.min(5,pos+1)];
+    return`<div class="rh">${r[0]}</div>
+    <p>The road had grown quiet by the time they left ${here}, and ${nm()} walked a long while without speaking, listening to the small sounds of the evening settle into the grass.</p>
+    <p>“How much farther?” someone asked at last.</p>
+    <p>${nm()} looked up at the darkening hills, where the way to ${next} lay folded among the shadows like a letter not yet opened. “Far enough,” came the answer. “But not so far that we shan't get there.”</p>
+    <p>And they went on, because that is what roads are for.</p>
+    <div class="orn">❦</div><div class="end">Here ends the ${['first','second','third','fourth','fifth','sixth'][Math.min(5,pos)]} part.</div>${fol}`}
+  if(v==='loot')return`<div class="rh">Appendix B</div><h3>A GAZETTEER OF CURIOUS OBJECTS</h3>
+    ${RELICS.map((n,i)=>`<div class="ld"><span>${n}</span><i></i><span>${212+i*9}</span>${H.loot[n]?'<span class="pc">✓</span>':''}</div>`).join('')}${fol}`;
+  const R=seeded(coverAuthor||'x'),terms=['Ashfall Keep','Bracken (hound)','Cinder (dragon)','Dagger, curved','Hourglass, the','Hollowmere','Inn, Hearthstone',
+   'Kettle, endless','Lantern Oak','Moon, the','Orb, crystal','Owls, generally','Quillon','Road, the long','Shardlight','Standing Stones','Tea','Thorvald','Tower of Vaelor','Walking','Wizards, retired'];
+  return`<div class="rh">Index</div><h3>INDEX</h3><div class="cols">${terms.map(t=>`<div>${t}, ${Math.floor(R()*300+3)}${R()>.5?', '+Math.floor(R()*300+300):''}</div>`).join('')}</div>
+    <h3 style="margin-top:18px">ABOUT THE AUTHOR</h3><p style="text-indent:0;font-size:14px">${tc(coverAuthor)}${BIOS[Math.floor(R()*BIOS.length)]}</p>${fol}`;
+}
+function showVerso(v){$('#verso').innerHTML=`<div class="vs">${versoHTML(v)}</div>`;document.body.classList.add('hasverso')}
+function turnTo(v){
+  if(turning)return;turning=true;document.body.classList.add('turning');
+  const from=view,fwd=ORDER.indexOf(v)>ORDER.indexOf(from),leaf=document.createElement('div');leaf.className='leaf';
+  const page=k=>{const c=document.querySelector(`.pv[data-view=${k}]`).cloneNode(true);c.classList.add('on');return c.outerHTML+(k==='hero'?'':`<div class="lfol">— ${FOLIO[k]} —</div>`)};
+  const back=k=>`<div class="vs">${versoHTML(k)}</div>`;
+  if(fwd){leaf.innerHTML=`<div class="lf">${page(from)}</div><div class="lb">${back(v)}</div>`;leaf.style.transform='rotateY(0deg)'}
+  else{leaf.innerHTML=`<div class="lf">${page(v)}</div><div class="lb">${document.body.classList.contains('hasverso')?$('#verso').innerHTML:back(from)}</div>`;leaf.style.transform='rotateY(-180deg)'}
+  $('#stage').appendChild(leaf);
+  if(fwd)setView(v);else showVerso(v);
+  void leaf.offsetWidth;
+  setTimeout(()=>leaf.classList.add('mid'),40);setTimeout(()=>leaf.classList.remove('mid'),420);
+  leaf.style.transform=fwd?'rotateY(-180deg)':'rotateY(0deg)';
+  let done=false;const fin=()=>{if(done)return;done=true;if(fwd)showVerso(v);else setView(v);leaf.remove();turning=false;document.body.classList.remove('turning')};
+  leaf.addEventListener('transitionend',fin,{once:true});setTimeout(fin,1100);
+}
+function setView(v){view=v;
+  for(const s of document.querySelectorAll('.pages .pv'))s.classList.toggle('on',s.dataset.view===v);
+  for(const t of document.querySelectorAll('.tab'))t.setAttribute('aria-current',t.dataset.v===v);
+  $('#folio').textContent=`— ${FOLIO[v]} —`;document.body.dataset.view=v;fitHero()}
 function openBook(v){
-  if(S.alert)return;view=v;
+  if(S.alert)return;
+  if(view&&view!==v&&document.body.classList.contains('open')){turnTo(v);return}
+  view=v;
   for(const s of document.querySelectorAll('.pv'))s.classList.toggle('on',s.dataset.view===v);
   for(const t of document.querySelectorAll('.tab'))t.setAttribute('aria-current',t.dataset.v===v);
   $('#folio').textContent=`— ${FOLIO[v]} —`;
   document.body.dataset.view=v;
   document.body.classList.add('open');
 }
-function closeBook(){view=null;delete document.body.dataset.view;document.body.classList.remove('open');for(const t of document.querySelectorAll('.tab'))t.setAttribute('aria-current',false)}
+function closeBook(){if(turning)return;view=null;document.body.classList.remove('hasverso');delete document.body.dataset.view;document.body.classList.remove('open');for(const t of document.querySelectorAll('.tab'))t.setAttribute('aria-current',false)}
 for(const t of document.querySelectorAll('.tab'))t.addEventListener('click',()=>{view===t.dataset.v?closeBook():openBook(t.dataset.v)});
-document.addEventListener('click',e=>{if(view&&!e.target.closest('.pages,.modal'))closeBook()});
+document.addEventListener('click',e=>{if(view&&!e.target.closest('.pages,.modal,.verso,.leaf'))closeBook()});
 
 function sizeBook(){
   const vw=innerWidth,vh=innerHeight,hFit=(vh-80)/1.5;
