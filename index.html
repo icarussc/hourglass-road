@@ -181,9 +181,7 @@ body:not(.spread) .folio{display:none}
 body.away #wiz,body.away #compsB,body.away #compsF{opacity:0}
 body.away #far{opacity:1}
 #far image{filter:saturate(.78) brightness(.92) contrast(.95)}
-#far .bob{transform-box:fill-box;transform-origin:50% 100%;animation:fbob .42s ease-in-out infinite alternate}
-body.away:not(.moving) #far .bob{animation:none}
-@keyframes fbob{to{transform:translateY(-.6px)}}
+
 @keyframes bob{to{transform:translateY(-2.5px)}}
 [data-state=alert] #wiz{animation:glow 1.1s ease-in-out infinite}
 @keyframes glow{50%{filter:drop-shadow(0 0 6px var(--ph)) drop-shadow(0 0 2px #fff) brightness(1.12)}}
@@ -307,7 +305,7 @@ body[data-hero=sorceress] #wizlit,body[data-hero=sorceress] #bloom{animation:orb
         <text x="200" y="90" text-anchor="middle" font-family="'Cinzel Decorative',Cinzel,serif" font-weight="900" font-size="42" fill="url(#gold)" stroke="#2a0f06" stroke-width="3.5" paint-order="stroke">ROAD</text>
         <text id="bookline" x="200" y="107" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="10" fill="#ffe9b8" stroke="#1a0c20" stroke-width="2.5" paint-order="stroke" letter-spacing="2">BOOK I OF THE WANDERER SAGA</text>
         <text x="28" y="25" font-family="Cinzel,serif" font-weight="700" font-size="10" fill="#ffe9b8" opacity=".85" letter-spacing="2">FANTASY</text>
-        <text x="372" y="25" text-anchor="end" font-family="Cinzel,serif" font-weight="700" font-size="11" fill="#ffe9b8" opacity=".9"><title>Version 25</title>$4.25</text>
+        <text x="372" y="25" text-anchor="end" font-family="Cinzel,serif" font-weight="700" font-size="11" fill="#ffe9b8" opacity=".9"><title>Version 26</title>$4.26</text>
         <text id="tag" x="200" y="538" text-anchor="middle" font-family="'Crimson Pro',serif" font-style="italic" font-weight="600" font-size="14" fill="#ffe9b8" stroke="#140a14" stroke-width="3.2" paint-order="stroke">“Ready when you are, friend.”</text>
         <text id="author" x="200" y="569" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="17" letter-spacing="3" fill="url(#gold)" stroke="#2a0f06" stroke-width="2.5" paint-order="stroke">PIP</text>
       </g>
@@ -408,9 +406,9 @@ function renderFar(){
     for(const c of BOOKS[bi].comps.map(c=>c[0]).sort((a,b)=>TRAIL[b].gap-TRAIL[a].gap))mk('far_'+c,`art/comp_${c}.webp`);
     mk('far_hero',`art/${pre()}_walk1.webp`)}
   const tot0=along(F.pts,0)[2],gmax=Math.max(0,...BOOKS[bi].comps.map(c=>TRAIL[c[0]].gap))*F.h/17/tot0,tt=gmax+t*(1-gmax);
-  const[hx,hy,tot]=along(F.pts,tt),sc=F.h/175*(1-.15*t);
+  const[hx,hy,tot]=along(F.pts,tt),y0=F.pts[0][1],hz=y0-(F.hz||60),sc=F.h/175*Math.max(.5,(hy-hz)/(y0-hz));
   const put=(im,x,y,w,h)=>{im.setAttribute('x',(x-w/2).toFixed(2));im.setAttribute('y',(y-h).toFixed(2));im.setAttribute('width',w.toFixed(2));im.setAttribute('height',h.toFixed(2))};
-  const hero=$('#far_hero');hero.setAttribute('href',`art/${pre()}_walk${walkFrame?2:1}.webp`);
+  const hero=$('#far_hero');hero.setAttribute('href',`art/${pre()}_walk1.webp`);
   // sprite canvas is 150x215 units with the figure ~175 tall, feet on the bottom edge
   put(hero,hx,hy,150*sc,215*sc);
   for(const c of BOOKS[bi].comps.map(c=>c[0])){const T=TRAIL[c],C=COMP[c],[cx,cy]=along(F.pts,tt-T.gap*sc*175/17/tot),im=$('#far_'+c);
@@ -628,7 +626,10 @@ function poseFor(){
   if(S.phase==='walk')return walkFrame?'walk2':'walk1';
   return'rest';
 }
-function setPose(){const p=poseFor();if(p!==curPose){curPose=p;$('#wiz').setAttribute('href',`art/${pre()}_${p}.webp`)}renderFar()}
+let farRAF=0;
+function farLoop(){renderFar();farRAF=document.body.classList.contains('moving')?requestAnimationFrame(farLoop):0}
+function setPose(){const p=poseFor();if(p!==curPose){curPose=p;$('#wiz').setAttribute('href',`art/${pre()}_${p}.webp`)}
+  renderFar();if(!farRAF&&document.body.classList.contains('moving'))farRAF=requestAnimationFrame(farLoop)}
 setInterval(()=>{if(S.running&&S.phase==='walk'&&!S.alert){walkFrame^=1;setPose()}},420);
 for(const h of Object.values(HEROES))for(const c of['comp_owl','comp_hound','comp_dwarf','comp_dragon']){const i=new Image();i.src=`art/${c}.webp`}
 function fitHero(){const h=$('#hero');h.style.fontSize='';if(!h.clientWidth)return;
