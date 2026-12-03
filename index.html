@@ -42,7 +42,7 @@ body[data-hero=sorceress] .pv[data-view=hero]{background-image:url(charsheetF.we
 body[data-view=hero] .runhead,body[data-view=hero] .folio{display:none}
 .cs{position:absolute;text-align:center;font-family:Cinzel,serif;color:#3a2410;display:flex;flex-direction:column;justify-content:center;align-items:center;line-height:1.1}
 .cs small{font:700 calc(var(--bw)*.022) Cinzel,serif;letter-spacing:.08em;color:#6b4320}
-#hero{left:24%;right:24%;top:25.4%;height:3.6%;font:900 calc(var(--bw)*.036)/1 "Cinzel Decorative",Cinzel,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;padding-top:.3em}
+#hero{left:24%;right:24%;top:25.4%;height:3.6%;font:900 calc(var(--bw)*.036)/1 "Cinzel Decorative",Cinzel,serif;white-space:nowrap;overflow:hidden;display:block;padding-top:.3em;text-align:center}
 #csLvl{left:12%;width:24%;top:35%;height:13%}
 #csLvl b{font:900 calc(var(--bw)*.11)/1 Cinzel,serif}
 #csInfo{left:41%;width:46%;top:35.5%;height:14.5%;font-family:"Crimson Pro",serif;font-size:calc(var(--bw)*.034);gap:.25em}
@@ -59,16 +59,14 @@ body[data-view=hero] .runhead,body[data-view=hero] .folio{display:none}
 #csWl h3,#csToday h3{font-size:calc(var(--bw)*.034)}
 .cs p{font:500 italic calc(var(--bw)*.03)/1.25 "Crimson Pro",serif;margin:0}
 .bar{height:calc(var(--bw)*.022);border-radius:6px;background:#00000014;border:1px solid #8b6a3a88;overflow:hidden;margin:2px 0;width:100%}
-#csToday button{font-size:calc(var(--bw)*.024);min-height:calc(var(--bw)*.062);padding:0 .6em;background:#f1e2b9cc}
+#csWl button,#csToday button{font-size:calc(var(--bw)*.024);min-height:calc(var(--bw)*.062);padding:0 .6em;background:#f1e2b9cc}
 .pick{display:flex;gap:4px}.pick button[aria-pressed=true]{background:#1a2146!important;color:#e8b64a}
 #compTxt{font-size:calc(var(--bw)*.025)!important}
 .mapwrap{position:relative;margin-top:4px;border-radius:3px;box-shadow:0 2px 8px #3a220c55}
 .mapwrap img{display:block;width:100%;height:auto;border-radius:3px}
 .mapwrap svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.stop{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#ecdcb2;border:2px solid #2a1c10;box-shadow:0 1px 3px #000a}
-.stop.done{background:#8b2a1a}
-.stop.here{width:18px;height:18px;margin:-9px 0 0 -9px;background:#ffd36b;box-shadow:0 0 0 3px #ffd36b66,0 0 12px #ffd36b}
-.mapwrap img.mapwiz{position:absolute;width:12%;height:auto;border-radius:0;transform:translate(-50%,-96%);pointer-events:none;filter:drop-shadow(0 2px 2px #000a)}
+.stop{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;overflow:visible;pointer-events:none}
+.stop svg{width:100%;height:100%;overflow:visible;mix-blend-mode:multiply}
 .itin{list-style:none;padding:0;margin:10px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 14px;font-size:15px}
 .itin li{display:flex;gap:6px;align-items:baseline}
 .itin li::before{content:"○";color:#6b5232}
@@ -78,7 +76,7 @@ body[data-view=hero] .runhead,body[data-view=hero] .folio{display:none}
 .relics li{position:relative;text-align:center;font-size:13px;line-height:1.15}
 .relics img{display:block;width:78%;margin:0 auto 2px;aspect-ratio:1;filter:drop-shadow(0 3px 3px #3a220c88)}
 .relics li.no img{filter:brightness(0) opacity(.2)}
-.relics li.no{color:#8b6a3a99}
+.relics .blank{display:block;margin:6px auto 0;width:78%;border-bottom:1px solid #6b523288;min-height:1.15em;font:600 16px/1.05 Caveat,cursive;color:#45403a;opacity:.85}
 .relics .n{position:absolute;top:0;right:10%;background:#8b2a1a;color:#ffe9b8;border-radius:9px;font:700 11px Cinzel,serif;padding:1px 6px}
 .pv{position:absolute;inset:0;overflow:auto;padding:40px clamp(16px,6%,30px) 34px;opacity:0;visibility:hidden;transition:opacity .35s .35s}
 body.open .pv.on{opacity:1;visibility:visible}
@@ -192,8 +190,8 @@ body[data-hero=sorceress] #wizlit,body[data-hero=sorceress] #bloom{animation:orb
       <div class="cs csbox" style="left:64.7%"><b id="st-tf">0</b><small>FOCUS TODAY</small></div>
       <div class="cs csbox" style="left:78.1%"><b id="st-tw">0</b><small>WALKS TODAY</small></div>
       <div id="csXP"><i id="xpbar"></i></div>
-      <div class="cs" id="csWl"><h3>Wanderlust</h3><div class="bar wl"><i id="meter"></i></div><p id="walkTxt"></p></div>
-      <div class="cs" id="csToday"><h3>Character</h3><div class="pick" role="group" aria-label="Choose your character"><button data-hero="wizard">Wizard</button><button data-hero="sorceress">Sorceress</button></div><p id="compTxt"></p><button id="reroll" title="Pick another name">New name</button><button id="walked">Log a walk</button></div>
+      <div class="cs" id="csWl"><h3>Wanderlust</h3><div class="bar wl"><i id="meter"></i></div><p id="walkTxt"></p><button id="walked">Log a walk</button></div>
+      <div class="cs" id="csToday"><h3>Character</h3><div class="pick" role="group" aria-label="Choose your character"><button data-hero="wizard">Wizard</button><button data-hero="sorceress">Sorceress</button></div><p id="compTxt"></p><button id="reroll" title="Pick another name">New name</button></div>
     </section>
     <section class="pv" data-view="map" aria-label="Quest map">
       <h2 id="chap">Chapter 1</h2>
@@ -220,7 +218,6 @@ body[data-hero=sorceress] #wizlit,body[data-hero=sorceress] #bloom{animation:orb
         <label for="s-walkLen">Walk length (min)</label><input id="s-walkLen" type="number" min="2" max="60">
         <label for="s-vol">Chime volume</label><input id="s-vol" type="range" min="0" max="100">
         <label for="s-nag">Chime again each minute until dismissed</label><input id="s-nag" type="checkbox">
-        <label for="s-desk">Reading at</label><select id="s-desk" style="font:16px 'Crimson Pro',serif;min-height:40px;border-radius:8px;border:1px solid var(--rule);background:#fff6;color:var(--ink)"><option value="library">the school library</option><option value="breakroom">the break room</option><option value="office">my desk</option></select>
       </div>
       <div class="row"><button id="test">Test chime</button><button id="defaults">Restore defaults</button></div>
       <p class="small">Progress is saved in this browser only.</p>
@@ -275,9 +272,9 @@ body[data-hero=sorceress] #wizlit,body[data-hero=sorceress] #bloom{animation:orb
         <text x="200" y="90" text-anchor="middle" font-family="'Cinzel Decorative',Cinzel,serif" font-weight="900" font-size="42" fill="url(#gold)" stroke="#2a0f06" stroke-width="3.5" paint-order="stroke">ROAD</text>
         <text id="bookline" x="200" y="107" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="10" fill="#ffe9b8" stroke="#1a0c20" stroke-width="2.5" paint-order="stroke" letter-spacing="2">BOOK I OF THE WANDERER SAGA</text>
         <text x="28" y="25" font-family="Cinzel,serif" font-weight="700" font-size="10" fill="#ffe9b8" opacity=".85" letter-spacing="2">FANTASY</text>
-        <text x="372" y="25" text-anchor="end" font-family="Cinzel,serif" font-weight="700" font-size="11" fill="#ffe9b8" opacity=".9"><title>Version 21</title>$4.21</text>
-        <text id="tag" x="221" y="538" text-anchor="middle" font-family="'Crimson Pro',serif" font-style="italic" font-weight="600" font-size="14" fill="#ffe9b8" stroke="#140a14" stroke-width="3.2" paint-order="stroke">“Ready when you are, friend.”</text>
-        <text id="author" x="221" y="569" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="17" letter-spacing="3" fill="url(#gold)" stroke="#2a0f06" stroke-width="2.5" paint-order="stroke">PIP</text>
+        <text x="372" y="25" text-anchor="end" font-family="Cinzel,serif" font-weight="700" font-size="11" fill="#ffe9b8" opacity=".9"><title>Version 22</title>$4.22</text>
+        <text id="tag" x="200" y="538" text-anchor="middle" font-family="'Crimson Pro',serif" font-style="italic" font-weight="600" font-size="14" fill="#ffe9b8" stroke="#140a14" stroke-width="3.2" paint-order="stroke">“Ready when you are, friend.”</text>
+        <text id="author" x="200" y="569" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="17" letter-spacing="3" fill="url(#gold)" stroke="#2a0f06" stroke-width="2.5" paint-order="stroke">PIP</text>
       </g>
       <rect width="400" height="600" filter="url(#grain)" opacity=".07" pointer-events="none"/>
       <!-- award seal: start / pause -->
@@ -289,7 +286,7 @@ body[data-hero=sorceress] #wizlit,body[data-hero=sorceress] #bloom{animation:orb
         <text id="sealTxt" y="16" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="7.5" fill="#4a2a06" letter-spacing="1">BEGIN</text></g>
       </g></g>
       <!-- library label: renew = reset -->
-      <g id="renew" class="ctl" role="button" tabindex="0" aria-label="Reset this phase" transform="translate(18 526) rotate(-5)" filter="url(#ds)">
+      <g id="renew" class="ctl" role="button" tabindex="0" aria-label="Reset this phase" transform="translate(294 31) rotate(5)" filter="url(#ds)">
         <title>Renew (reset this phase)</title>
         <image href="art/label.webp" x="0" y="0" width="84" height="40"/>
         <g filter="url(#wear)">
@@ -481,11 +478,11 @@ function fitText(el,max){// shrink the type (never squash it) until the line fit
   const base=+el.dataset.fs||+el.getAttribute('font-size');el.dataset.fs=base;el.setAttribute('font-size',base);
   try{const w=el.getComputedTextLength();if(w>max)el.setAttribute('font-size',Math.max(8,base*max/w).toFixed(2))}catch(e){}}
 function dressCover(){// called once per load and whenever a new book begins
-  const r=Math.random(),au=$('#author'),tg=$('#tag');
-  const a=r<.75?rnd(AUTHORS):'',b=r>.35?rnd(BLURBS):'';
-  au.textContent=a.toUpperCase();tg.textContent=b;
-  tg.setAttribute('y',a?540:567);tg.dataset.fs=a?14:16;
-  fitText(au,214);fitText(tg,222);
+  const au=$('#author'),tg=$('#tag');
+  au.textContent=rnd(AUTHORS).toUpperCase();tg.textContent=rnd(BLURBS);
+  tg.setAttribute('y',540);tg.dataset.fs=15;
+  fitText(au,320);fitText(tg,330);
+  scribble();// the inside-cover inscription changes on the same cycle
 }
 // rests until the next walk, counting the next rest as 1
 const restsToWalk=()=>S.owed?1:cfg.walkNth-(S.rests%cfg.walkNth);
@@ -601,6 +598,9 @@ function poseFor(){
 function setPose(){const p=poseFor();if(p!==curPose){curPose=p;$('#wiz').setAttribute('href',`art/${pre()}_${p}.webp`)}renderFar()}
 setInterval(()=>{if(S.running&&S.phase==='walk'&&!S.alert){walkFrame^=1;setPose()}},420);
 for(const h of Object.values(HEROES))for(const c of['comp_owl','comp_hound','comp_dwarf','comp_dragon']){const i=new Image();i.src=`art/${c}.webp`}
+function fitHero(){const h=$('#hero');h.style.fontSize='';if(!h.clientWidth)return;
+  const base=parseFloat(getComputedStyle(h).fontSize);let f=base;
+  while(h.scrollWidth>h.clientWidth+1&&f>base*.4){f*=.94;h.style.fontSize=f+'px'}}
 function renderMap(){
   const{ch,pos}=where(H.walked),ri=ch%REG.length,r=REG[ri],road=ROADS[ri];
   $('#chap').textContent=`Chapter ${ch+1}: ${r[0]}`;
@@ -608,14 +608,21 @@ function renderMap(){
   const img=$('#mapimg');if(!img.src.endsWith(`map${ri}.webp`))img.src=`art/map${ri}.webp`;
   $('#route').setAttribute('points',road.slice(0,pos+1).map(([x,y])=>`${x*100},${y*100}`).join(' '));
   const box=$('#stops');box.textContent='';
-  road.forEach(([x,y],i)=>{const d=document.createElement('span');d.className='stop'+(i<pos?' done':i===pos?' here':'');d.style.left=x*100+'%';d.style.top=y*100+'%';d.title=r[1][i];box.appendChild(d)});
-  const [mx,my]=road[pos],w=document.createElement('img');w.className='mapwiz';w.src=`art/${pre()}_stand.webp`;w.alt='';w.style.left=mx*100+'%';w.style.top=my*100+'%';box.appendChild(w);
+  // the reader's pencil: visited stops scribbled over, the current one ringed, the rest a faint printed circle
+  const jit=(i,k)=>((Math.sin((ch*7+i)*12.9898+k*78.233)*43758.5453)%1+1)%1;
+  road.forEach(([x,y],i)=>{const d=document.createElement('span');d.className='stop';d.style.left=x*100+'%';d.style.top=y*100+'%';d.title=r[1][i];
+    let g='<circle cx="14" cy="14" r="4.2" fill="#efe2c0" fill-opacity=".6" stroke="#3a2a18" stroke-width="1.1"/>';
+    if(i<pos){let p='M'+(6+jit(i,1)*3).toFixed(1)+' '+(9+jit(i,2)*3).toFixed(1);
+      for(let k=0;k<7;k++)p+=` L${(k%2?20+jit(i,k+3)*3:7+jit(i,k+4)*3).toFixed(1)} ${(8+k*2.1+jit(i,k+5)*1.5).toFixed(1)}`;
+      g+=`<path d="${p}" fill="none" stroke="#2c2c30" stroke-opacity=".9" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" transform="rotate(${(jit(i,9)*40-20).toFixed(0)} 14 14)"/>`}
+    else if(i===pos)g+=`<path d="M22 9 C25 15 21 23 13 23 C5 23 3 15 7 9 C10 4 19 3 23 8 L21 12" fill="none" stroke="#2c2c30" stroke-opacity=".9" stroke-width="1.9" stroke-linecap="round" transform="rotate(${(jit(i,8)*60).toFixed(0)} 14 14)"/>`;
+    d.innerHTML=`<svg viewBox="0 0 28 28">${g}</svg>`;box.appendChild(d)});
   const it=$('#itin');it.textContent='';
   r[1].forEach((n,i)=>{const li=document.createElement('li');li.className=i<pos?'done':i===pos?'here':'';li.textContent=n;it.appendChild(li)});
 }
 function renderStats(){
   const L=level(H.xp),lo=xpFor(L),hi=xpFor(L+1);
-  $('#hero').textContent=nm();
+  $('#hero').textContent=nm();fitHero();
   $('#lvlN').textContent=L;$('#lvl').textContent=title(L);
   $('#bookline').textContent=`BOOK ${roman(bookIdx()+1)} OF THE WANDERER SAGA`;
   document.body.dataset.hero=hero();
@@ -631,7 +638,7 @@ function renderStats(){
   const box=$('#loot');box.textContent='';
   RELICS.forEach((name,i)=>{const c=H.loot[name]||0,li=document.createElement('li'),im=document.createElement('img');
     li.className=c?'':'no';im.src=`art/r_${ICONS[i]}.webp`;im.alt='';im.loading='lazy';li.appendChild(im);
-    li.appendChild(document.createTextNode(c?name:'Undiscovered'));
+    const bl=document.createElement('span');bl.className='blank';bl.textContent=c?name:'';bl.style.transform=`rotate(${((i*37)%5-2)*.6}deg)`;li.appendChild(bl);
     if(c>1){const b=document.createElement('span');b.className='n';b.textContent='×'+c;li.appendChild(b)}
     box.appendChild(li)});
   const found=RELICS.filter(k=>H.loot[k]).length;
@@ -651,7 +658,7 @@ function scribble(){
   im.style.transform=`rotate(${r(-7,4).toFixed(1)}deg)`;
 }
 function openBook(v){
-  if(S.alert)return;if(!view)scribble();view=v;
+  if(S.alert)return;view=v;
   for(const s of document.querySelectorAll('.pv'))s.classList.toggle('on',s.dataset.view===v);
   for(const t of document.querySelectorAll('.tab'))t.setAttribute('aria-current',t.dataset.v===v);
   $('#folio').textContent=`— ${FOLIO[v]} —`;
@@ -686,8 +693,7 @@ $('#inside').addEventListener('click',e=>{e.stopPropagation();closeBook()});
 
 // settings
 const keys=['focus','short','long','every','walkNth','walkLen'];
-function fillSettings(){keys.forEach(k=>$('#s-'+k).value=cfg[k]);$('#s-vol').value=cfg.vol;$('#s-nag').checked=cfg.nag;$('#s-name').value=customName();$('#s-desk').value=cfg.desk||'library';document.body.dataset.desk=cfg.desk||'library'}
-$('#s-desk').addEventListener('change',e=>{cfg.desk=e.target.value;document.body.dataset.desk=cfg.desk;save()});
+function fillSettings(){keys.forEach(k=>$('#s-'+k).value=cfg[k]);$('#s-vol').value=cfg.vol;$('#s-nag').checked=cfg.nag;$('#s-name').value=customName();document.body.dataset.desk=rnd(['library','breakroom','office'])}
 keys.forEach(k=>$('#s-'+k).addEventListener('change',e=>{const el=e.target,v=Math.round(Number(el.value));
   cfg[k]=Math.min(Number(el.max),Math.max(Number(el.min),isFinite(v)&&v>0?v:DEF[k]));el.value=cfg[k];
   if(!S.running)S.remain=len(S.phase);save();render()}));
@@ -710,7 +716,7 @@ document.addEventListener('keydown',e=>{
 window.addEventListener('resize',sizeBook);
 
 sizeBook();fillSettings();render();renderStats();
-try{document.fonts.ready.then(()=>{fitText($('#author'),214);fitText($('#tag'),222)})}catch(e){}
+try{document.fonts.ready.then(()=>{fitText($('#author'),320);fitText($('#tag'),330)})}catch(e){}
 if(S.alert)showAlert();
 setInterval(tick,500);
 }
