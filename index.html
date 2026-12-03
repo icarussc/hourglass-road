@@ -26,15 +26,17 @@ body[data-desk=office]{background-image:url(art/desk_office.webp);background-col
 .stage::before{content:"";position:absolute;left:-2%;right:-3%;top:1.5%;bottom:-2.5%;border-radius:12px;z-index:-1;pointer-events:none;
   background:#000;filter:blur(18px);opacity:.38;transform:translate(10px,14px)}
 h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;line-height:1.1;margin:0;text-wrap:balance}
-.stage{position:relative;width:var(--bw);height:calc(var(--bw)*1.5);perspective:2400px;transition:transform .8s cubic-bezier(.6,.05,.3,1);margin:44px 0 20px}
+.stage{position:relative;width:var(--bw);height:calc(var(--bw)*1.5);perspective:2400px;transition:transform .8s cubic-bezier(.6,.05,.3,1);margin:44px 0 20px;rotate:-2.2deg}
 body.open.spread .stage{transform:translateX(calc(var(--bw)/2))}
 /* pages block under the cover */
 .pages{position:absolute;inset:0;border-radius:2px 8px 8px 2px;z-index:1;
-  background:#dcc38c url(paper.webp) center/100% 100%;
+  /* cheap paperback stock: flat, faintly yellowed, browner toward the edges, almost no texture */
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .15 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse 85% 80% at 52% 48%,#efdfb8 0%,#ead6a9 55%,#dfc48f 88%,#d2b47c 100%);
   box-shadow:2px 1px 0 #d6c294,4px 2px 0 #c9b483,6px 3px 0 #bba571,0 24px 50px -12px #000e}
 /* gutter shadow and a soft vertical crease, the way a cracked paperback spine shows on every page */
 .pages::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;border-radius:inherit;
-  background:linear-gradient(90deg,#3a220c66 0,#3a220c22 4%,transparent 11%),linear-gradient(90deg,transparent 7.4%,#fff3 7.7%,#5a3a1a33 8.1%,transparent 8.8%)}
+  background:linear-gradient(90deg,#3a220c40 0,#3a220c14 3.5%,transparent 9%)}
 .pv[data-view=hero]{padding:0;background:url(charsheet.webp) center/100% 100%;overflow:hidden}
 body[data-hero=sorceress] .pv[data-view=hero]{background-image:url(charsheetF.webp)}
 body[data-view=hero] .runhead,body[data-view=hero] .folio{display:none}
@@ -103,13 +105,11 @@ body.open:not(.spread) .cover{transform:rotateY(-95deg);opacity:0;pointer-events
 .front,.inside{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .front{border-radius:4px 10px 10px 4px;overflow:hidden;box-shadow:inset 7px 0 0 -3px #0007,0 22px 44px -10px #000e,0 0 0 1px #000}
 .front>svg{position:absolute;inset:0;width:100%;height:100%}
-.inside{transform:rotateY(180deg);border-radius:10px 4px 4px 10px;cursor:pointer;display:grid;place-items:center;
-  background:#2a2350 url(endpaper.webp) center/cover;box-shadow:inset -10px 0 18px -8px #0008}
-.plate{background:linear-gradient(var(--paper),var(--paper2));color:var(--ink);padding:22px 26px;border-radius:4px;text-align:center;min-width:62%;box-shadow:inset 0 0 0 5px var(--paper),inset 0 0 0 6px var(--rule),0 10px 24px #0008}
-.plate small{display:block;font:700 12px Cinzel,serif;letter-spacing:.2em;color:var(--muted)}
-.plate b{display:block;font:900 22px "Cinzel Decorative",Cinzel,serif;margin:4px 0 10px}
-.plate .t{font:700 44px Cinzel,serif;line-height:1}
-.plate em{display:block;color:var(--muted);margin-top:4px}
+.inside{transform:rotateY(180deg);border-radius:10px 4px 4px 10px;cursor:pointer;overflow:hidden;
+  /* the bare back of the cover card: smoother and whiter than the pages, yellowed at the edges, a hint of cover-ink bleed along the trim */
+  background:radial-gradient(ellipse 90% 85% at 48% 46%,#f4ead2 0%,#efe2c3 62%,#e2cd9e 92%,#d4b985 100%);
+  box-shadow:inset -10px 0 18px -10px #0006,inset 0 0 0 1.5px #5a3f6a33}
+#inscr{position:absolute;max-width:72%;max-height:26%;mix-blend-mode:multiply;opacity:.9;pointer-events:none;transform-origin:50% 50%}
 .ctl{cursor:pointer;transition:filter .2s;outline:none}
 .ctl:focus-visible{filter:brightness(1.2) drop-shadow(0 0 5px #fff) drop-shadow(0 0 2px var(--ph))}
 .ctl:hover{filter:brightness(1.18) drop-shadow(0 0 6px #fff6)}
@@ -117,13 +117,15 @@ body.open:not(.spread) .cover{transform:rotateY(-95deg);opacity:0;pointer-events
 .tab{position:absolute;z-index:0;left:calc(100% - 22px);width:106px;height:58px;border:0;padding:6px 0 0 30px;text-align:left;cursor:pointer;
   font:700 22px/1 Caveat,cursive;color:#3a2a12;background:center/100% 100% no-repeat;transition:transform .25s}
 .tab:hover{transform:translateX(5px) rotate(var(--r))}
-.tab{transform:rotate(var(--r))}
-.tab[aria-current=true]{transform:translateX(10px) rotate(var(--r))}
+.tab{transform:rotate(var(--r));clip-path:inset(-10px -10px -10px 22px)}
+.tab[aria-current=true]{clip-path:none}
+.t-set{clip-path:inset(-10px -10px 14px -10px)}.t-set[aria-current=true]{clip-path:none}
+.tab[aria-current=true]{transform:translateX(-16px) rotate(var(--r))}
 .t-hero{top:10%;background-image:url(art/note_y.webp);--r:2deg}
 .t-map{top:26%;background-image:url(art/note_g.webp);--r:-2deg}
 .t-loot{top:42%;background-image:url(art/note_p.webp);--r:1.5deg}
 .t-set{left:8%;top:-48px;width:116px;height:62px;padding:7px 0 0 20px;background-image:url(art/note_b.webp);--r:-3deg}
-.t-set:hover{transform:translateY(-4px) rotate(var(--r))}.t-set[aria-current=true]{transform:translateY(-8px) rotate(var(--r))}
+.t-set:hover{transform:translateY(-4px) rotate(var(--r))}.t-set[aria-current=true]{transform:translateY(12px) rotate(var(--r))}
 @media(max-width:520px){.tab{width:84px;height:46px;font-size:16px;padding-left:20px}.t-set{width:88px;height:50px;padding-left:14px}}
 body:not(.spread) .stage{transform:translateX(-20px)}
 body:not(.spread) .folio{display:none}
@@ -273,7 +275,7 @@ body[data-hero=sorceress] #wizlit,body[data-hero=sorceress] #bloom{animation:orb
         <text x="200" y="90" text-anchor="middle" font-family="'Cinzel Decorative',Cinzel,serif" font-weight="900" font-size="42" fill="url(#gold)" stroke="#2a0f06" stroke-width="3.5" paint-order="stroke">ROAD</text>
         <text id="bookline" x="200" y="107" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="10" fill="#ffe9b8" stroke="#1a0c20" stroke-width="2.5" paint-order="stroke" letter-spacing="2">BOOK I OF THE WANDERER SAGA</text>
         <text x="28" y="25" font-family="Cinzel,serif" font-weight="700" font-size="10" fill="#ffe9b8" opacity=".85" letter-spacing="2">FANTASY</text>
-        <text x="372" y="25" text-anchor="end" font-family="Cinzel,serif" font-weight="700" font-size="11" fill="#ffe9b8" opacity=".9"><title>Version 19</title>$4.19</text>
+        <text x="372" y="25" text-anchor="end" font-family="Cinzel,serif" font-weight="700" font-size="11" fill="#ffe9b8" opacity=".9"><title>Version 20</title>$4.20</text>
         <text id="tag" x="214" y="538" text-anchor="middle" font-family="'Crimson Pro',serif" font-style="italic" font-weight="600" font-size="14" fill="#ffe9b8" stroke="#140a14" stroke-width="3.2" paint-order="stroke">“Ready when you are, friend.”</text>
         <text id="author" x="214" y="569" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="17" letter-spacing="3" fill="url(#gold)" stroke="#2a0f06" stroke-width="2.5" paint-order="stroke">PIP</text>
       </g>
@@ -308,12 +310,7 @@ body[data-hero=sorceress] #wizlit,body[data-hero=sorceress] #bloom{animation:orb
     </svg>
     </div>
     <div class="inside" id="inside" title="Close the book">
-      <div class="plate">
-        <small>EX LIBRIS</small>
-        <b id="plateName">Pip</b>
-        <div class="t" id="plateTime">25:00</div>
-        <em id="platePh">Focus</em>
-      </div>
+      <img id="inscr" alt="">
     </div>
   </div>
 </div>
@@ -544,7 +541,6 @@ function render(){
   document.body.dataset.phase=S.phase;const cv=$('#cover');cv.dataset.phase=S.phase;cv.dataset.state=S.alert?'alert':S.running?'run':'idle';
   $('#sealTxt').textContent=S.running?'PAUSE':rem<L?'RESUME':'BEGIN';
   $('#tag').textContent='“'+tagline()+'”';
-  $('#plateTime').textContent=t;$('#platePh').textContent=NAMES[S.phase]+(S.running?'':' · paused');
   $('#runhead').textContent=`The Hourglass Road · ${t} · ${NAMES[S.phase]}`;
   for(const b of document.querySelectorAll('#chips button'))b.setAttribute('aria-pressed',b.dataset.p===S.phase);
   const k=restsToWalk(),N=cfg.walkNth;
@@ -584,7 +580,7 @@ function renderStats(){
   for(const b of document.querySelectorAll('.pick button'))b.setAttribute('aria-pressed',b.dataset.hero===hero());
   const party=BOOKS[bookIdx()].comps.map(c=>COMP[c[0]].name);
   $('#compTxt').textContent=party.length?'Travelling with '+party.join(', ')+'.':'Travelling alone, for now.';
-  $('#author').textContent=nm().toUpperCase();$('#plateName').textContent=nm();
+  $('#author').textContent=nm().toUpperCase();
   $('#xpbar').style.width=((H.xp-lo)/(hi-lo)*100).toFixed(1)+'%';
   $('#xptxt').textContent=`${H.xp} XP · ${hi-H.xp} more for level ${L+1}`;
   const n=Object.values(H.loot).reduce((a,b)=>a+b,0);
@@ -602,8 +598,18 @@ function renderStats(){
 }
 
 // book open / close
+// one previous owner's scribble on the inside cover, a different one each time the book is opened
+const INSCR=['a0','a1','b0','b1','b2','b3','b4','b5','c0','c1','c2','c3','c4','c5'];
+let lastIns=-1;
+function scribble(){
+  let i;do{i=Math.floor(Math.random()*INSCR.length)}while(i===lastIns&&INSCR.length>1);lastIns=i;
+  const im=$('#inscr'),r=(a,b)=>a+Math.random()*(b-a);
+  im.src=`art/ins/${INSCR[i]}.webp`;
+  im.style.left=r(8,22)+'%';im.style.top=r(7,30)+'%';im.style.width=r(52,68)+'%';
+  im.style.transform=`rotate(${r(-7,4).toFixed(1)}deg)`;
+}
 function openBook(v){
-  if(S.alert)return;view=v;
+  if(S.alert)return;if(!view)scribble();view=v;
   for(const s of document.querySelectorAll('.pv'))s.classList.toggle('on',s.dataset.view===v);
   for(const t of document.querySelectorAll('.tab'))t.setAttribute('aria-current',t.dataset.v===v);
   $('#folio').textContent=`— ${FOLIO[v]} —`;
