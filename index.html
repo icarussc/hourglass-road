@@ -59,7 +59,7 @@ body[data-view=hero] .runhead,body[data-view=hero] .folio{display:none}
 #csWl h3,#csToday h3{font-size:calc(var(--bw)*.034)}
 .cs p{font:500 italic calc(var(--bw)*.03)/1.25 "Crimson Pro",serif;margin:0}
 .bar{height:calc(var(--bw)*.022);border-radius:6px;background:#00000014;border:1px solid #8b6a3a88;overflow:hidden;margin:2px 0;width:100%}
-#csToday button{font-size:calc(var(--bw)*.026);min-height:calc(var(--bw)*.068);padding:0 .7em;background:#f1e2b9cc}
+#csToday button{font-size:calc(var(--bw)*.024);min-height:calc(var(--bw)*.062);padding:0 .6em;background:#f1e2b9cc}
 .pick{display:flex;gap:4px}.pick button[aria-pressed=true]{background:#1a2146!important;color:#e8b64a}
 #compTxt{font-size:calc(var(--bw)*.025)!important}
 .mapwrap{position:relative;margin-top:4px;border-radius:3px;box-shadow:0 2px 8px #3a220c55}
@@ -193,7 +193,7 @@ body[data-hero=sorceress] #wizlit,body[data-hero=sorceress] #bloom{animation:orb
       <div class="cs csbox" style="left:78.1%"><b id="st-tw">0</b><small>WALKS TODAY</small></div>
       <div id="csXP"><i id="xpbar"></i></div>
       <div class="cs" id="csWl"><h3>Wanderlust</h3><div class="bar wl"><i id="meter"></i></div><p id="walkTxt"></p></div>
-      <div class="cs" id="csToday"><h3>Character</h3><div class="pick" role="group" aria-label="Choose your character"><button data-hero="wizard">Wizard</button><button data-hero="sorceress">Sorceress</button></div><p id="compTxt"></p><button id="walked">Log a walk</button></div>
+      <div class="cs" id="csToday"><h3>Character</h3><div class="pick" role="group" aria-label="Choose your character"><button data-hero="wizard">Wizard</button><button data-hero="sorceress">Sorceress</button></div><p id="compTxt"></p><button id="reroll" title="Pick another name">New name</button><button id="walked">Log a walk</button></div>
     </section>
     <section class="pv" data-view="map" aria-label="Quest map">
       <h2 id="chap">Chapter 1</h2>
@@ -211,7 +211,7 @@ body[data-hero=sorceress] #wizlit,body[data-hero=sorceress] #bloom{animation:orb
       <p class="sub">Jump to a phase</p>
       <div class="row" id="chips" style="margin-top:0"><button data-p="focus">Focus</button><button data-p="short">Short rest</button><button data-p="long">Long rest</button><button data-p="walk">Walk</button></div>
       <div class="set" style="margin-top:14px">
-        <label for="s-name">Wizard's name</label><input id="s-name" type="text" maxlength="20">
+        <label for="s-name">Hero's name (blank = a new random name each book)</label><input id="s-name" type="text" maxlength="24" placeholder="random">
         <label for="s-focus">Focus (min)</label><input id="s-focus" type="number" min="1" max="120">
         <label for="s-short">Short rest (min)</label><input id="s-short" type="number" min="1" max="60">
         <label for="s-long">Long rest (min)</label><input id="s-long" type="number" min="1" max="60">
@@ -275,9 +275,9 @@ body[data-hero=sorceress] #wizlit,body[data-hero=sorceress] #bloom{animation:orb
         <text x="200" y="90" text-anchor="middle" font-family="'Cinzel Decorative',Cinzel,serif" font-weight="900" font-size="42" fill="url(#gold)" stroke="#2a0f06" stroke-width="3.5" paint-order="stroke">ROAD</text>
         <text id="bookline" x="200" y="107" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="10" fill="#ffe9b8" stroke="#1a0c20" stroke-width="2.5" paint-order="stroke" letter-spacing="2">BOOK I OF THE WANDERER SAGA</text>
         <text x="28" y="25" font-family="Cinzel,serif" font-weight="700" font-size="10" fill="#ffe9b8" opacity=".85" letter-spacing="2">FANTASY</text>
-        <text x="372" y="25" text-anchor="end" font-family="Cinzel,serif" font-weight="700" font-size="11" fill="#ffe9b8" opacity=".9"><title>Version 20</title>$4.20</text>
-        <text id="tag" x="214" y="538" text-anchor="middle" font-family="'Crimson Pro',serif" font-style="italic" font-weight="600" font-size="14" fill="#ffe9b8" stroke="#140a14" stroke-width="3.2" paint-order="stroke">“Ready when you are, friend.”</text>
-        <text id="author" x="214" y="569" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="17" letter-spacing="3" fill="url(#gold)" stroke="#2a0f06" stroke-width="2.5" paint-order="stroke">PIP</text>
+        <text x="372" y="25" text-anchor="end" font-family="Cinzel,serif" font-weight="700" font-size="11" fill="#ffe9b8" opacity=".9"><title>Version 21</title>$4.21</text>
+        <text id="tag" x="221" y="538" text-anchor="middle" font-family="'Crimson Pro',serif" font-style="italic" font-weight="600" font-size="14" fill="#ffe9b8" stroke="#140a14" stroke-width="3.2" paint-order="stroke">“Ready when you are, friend.”</text>
+        <text id="author" x="221" y="569" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="17" letter-spacing="3" fill="url(#gold)" stroke="#2a0f06" stroke-width="2.5" paint-order="stroke">PIP</text>
       </g>
       <rect width="400" height="600" filter="url(#grain)" opacity=".07" pointer-events="none"/>
       <!-- award seal: start / pause -->
@@ -394,7 +394,7 @@ const bookIdx=()=>Math.floor(H.walked/5)%BOOKS.length;
 let curBook=-1,curHero='';
 function applyBook(){
   const bi=bookIdx(),B=BOOKS[bi];
-  if(bi===curBook&&hero()===curHero)return;curBook=bi;curHero=hero();
+  if(bi===curBook&&hero()===curHero)return;if(bi!==curBook){if(curBook>=0&&cfg.hn){cfg.hn={};save()}dressCover()}curBook=bi;curHero=hero();
   const NS='http://www.w3.org/2000/svg',[cx,cy]=B.c,r=B.r,C=2*Math.PI*r;
   $('#coverimg').setAttribute('href',B.img);
   for(const id of['#ringbg','#prog']){const e=$(id);e.setAttribute('cx',cx);e.setAttribute('cy',cy);e.setAttribute('r',r)}
@@ -443,7 +443,50 @@ const roman=n=>{let r='';for(const[v,s]of[[1000,'M'],[900,'CM'],[500,'D'],[400,'
 const where=w=>w<=0?{ch:0,pos:0}:{ch:Math.floor((w-1)/5),pos:(w-1)%5+1};
 const place=(ch,pos)=>REG[ch%REG.length][1][pos];
 const nextStop=()=>{const{ch,pos}=where(H.walked);return pos<5?place(ch,pos+1):place(ch+1,1)};
-const nm=()=>cfg.name||'Pip';
+// --- the paperback's front matter: a random author and/or cover line, and a random name for the hero ---
+const AUTHORS=['Terry Brooks','Piers Anthony','David Eddings','Raymond E. Feist','Anne McCaffrey','Mercedes Lackey','R. A. Salvatore',
+ 'Margaret Weis & Tracy Hickman','Tanith Lee','Fritz Leiber','Michael Moorcock','Andre Norton','Katherine Kurtz','Dennis L. McKiernan',
+ 'Jack L. Chalker','Stephen R. Donaldson','Lloyd Alexander','Lynn Abbey','Robert Asprin','Glen Cook','Jennifer Roberson','Barbara Hambly',
+ 'Ebenezer Quillfeather','Josiah Thrupp Podsnap','Alexander Chung-Sik Fingkle-McGraw','Floyd Wayne Vishniak','Mortimer Grudge',
+ 'Cornelius Augustus Smallweed','Harriet Bloodworthy-Pims','Ignatius P. Wobblethorne','Delphine Okonkwo-Sprattling','Barnaby Rudge-Hollowell',
+ 'Thaddeus K. Muttonchop','Philippa Gauntlet-Strode','Uriah Mopplesworth III','Rutherford "Rusty" Vanderslice','Esmeralda Quince-Fotheringay',
+ 'Lazlo Hrothgar Pennyfeather','Wilhelmina Scrimshaw','Dr. Augustus Ploom','Ambrose T. Fezziwig','Constance Drabble-Nkemelu',
+ 'Garrett Leroy Thistlewaite','Montague Sprue','Bartholomew Crumb-Vandersloot','Marigold Pecksniff'];
+const BLURBS=['THE BLACKSHADOW SAGA CONTINUES','Thrilling adventure in a world without time!','Beware the horseman of the stars',
+ 'Author of the Refrigerator Epoch','A Deep Zone Fantasy Novel','With an introduction by Stephen King','“An unmissable epic!” —Booklist',
+ 'Over 4 million copies in print!','The magic is real. The danger is realer.','NOW A MAJOR MOTION PICTURE (ALMOST)','First time in paperback!',
+ 'Book One of the Thousand-Year Teakettle','“I could not put it down. I tried.” —a reader','Winner of the Golden Gryphon Award*',
+ 'Where the map ends, the terror begins','He sought the Crown of Ages. It sought him back.','A tale of swords, sorcery and sensible footwear',
+ 'From the bestselling author of THE WOLF AT THE LAUNDROMAT','“Better than the last one!” —Kirkus (paraphrased)','The epic you’ve been waiting for!',
+ 'Complete and unabridged','In a land of shadow, one wizard dared to clock in','Every hour has its price','The long-awaited sequel to SPIDERFALL',
+ '“Breathtaking. Also quite long.” —Fantasy Review','Over 600 pages of pulse-pounding peril!','An original novel of the Ninefold Realms',
+ 'Some doors should stay closed. This is about one of those.','Includes a FREE fold-out map!','A Ballantine-ish Adult Fantasy',
+ 'THE SAGA THAT DEFINED A GENERATION (OF ONE FAMILY)','Not since Tolkien! (Not since Tolkien’s cousin.)','When the moon bleeds, the dead walk',
+ '“A triumph of the imagination.” —The Village Voice, probably','Volume 7 of the Shardlight Cycle','Ages 12 and up','Now with 30% more prophecy',
+ 'Magic. Mayhem. Mild peril.','The war for the Hourglass has begun','A novel of the Wanderer'];
+const HERO_NAMES={wizard:['Aldric the Grey','Malgorath Doomweaver','Gerald','Fenwick of the Seventh Tower','Thorne Ashcaller','Dave the Somewhat Wise',
+  'Ebenezer Mumblecrust','Valdris the Undying','Barry Ninefingers','Morwen Blackstaff','Osric Fizzlewhit','The Pale Archivist',
+  'Grimbald Strongbeard-Pettigrew','Kevin, Seventh Son of a Seventh Son','Zanthar the Unspeakable','Larry of the Low Hills',
+  'Cornelius Thrupp, Wizard (Retired)','Ulmo Starfinder','Lord Vexmire of Hollowspire','Neville the Adequate'],
+ sorceress:['Lirael Moonwhisper','Ysolde of the Crimson Veil','Deborah','Sylvaris Nightbloom','Queen Morgaine the Unforgiving',
+  'Thessaly Dawnweaver','Mildred, Witch of Accounts Payable','Aeloria Starsong','Vashti the Pitiless','Elowen Glasswater',
+  'Brenda of the Silver Ear','The Lady Who Waits Below','Ilsabet Quickthorn','Nimue Fennimore-Vexley','Sharon Ninelives',
+  'Calista of the Thousand Teeth','Ophelia Mudd','Seraphine Ashveil','Gwendolyn the Merely Alright','Amaranth Duskmere']};
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const customName=()=>cfg.name&&cfg.name!=='Pip'?cfg.name:'';
+function heroName(){if(customName())return customName();cfg.hn=cfg.hn||{};
+  if(!cfg.hn[hero()]){cfg.hn[hero()]=rnd(HERO_NAMES[hero()]);save()}return cfg.hn[hero()]}
+const nm=()=>heroName();
+function fitText(el,max){// shrink the type (never squash it) until the line fits between the library sticker and the dog-ear
+  const base=+el.dataset.fs||+el.getAttribute('font-size');el.dataset.fs=base;el.setAttribute('font-size',base);
+  try{const w=el.getComputedTextLength();if(w>max)el.setAttribute('font-size',Math.max(8,base*max/w).toFixed(2))}catch(e){}}
+function dressCover(){// called once per load and whenever a new book begins
+  const r=Math.random(),au=$('#author'),tg=$('#tag');
+  const a=r<.75?rnd(AUTHORS):'',b=r>.35?rnd(BLURBS):'';
+  au.textContent=a.toUpperCase();tg.textContent=b;
+  tg.setAttribute('y',a?540:567);tg.dataset.fs=a?14:16;
+  fitText(au,214);fitText(tg,222);
+}
 // rests until the next walk, counting the next rest as 1
 const restsToWalk=()=>S.owed?1:cfg.walkNth-(S.rests%cfg.walkNth);
 const nextIsWalk=()=>restsToWalk()===1;
@@ -540,7 +583,6 @@ function render(){
   applyBook();setPose();
   document.body.dataset.phase=S.phase;const cv=$('#cover');cv.dataset.phase=S.phase;cv.dataset.state=S.alert?'alert':S.running?'run':'idle';
   $('#sealTxt').textContent=S.running?'PAUSE':rem<L?'RESUME':'BEGIN';
-  $('#tag').textContent='“'+tagline()+'”';
   $('#runhead').textContent=`The Hourglass Road · ${t} · ${NAMES[S.phase]}`;
   for(const b of document.querySelectorAll('#chips button'))b.setAttribute('aria-pressed',b.dataset.p===S.phase);
   const k=restsToWalk(),N=cfg.walkNth;
@@ -580,7 +622,7 @@ function renderStats(){
   for(const b of document.querySelectorAll('.pick button'))b.setAttribute('aria-pressed',b.dataset.hero===hero());
   const party=BOOKS[bookIdx()].comps.map(c=>COMP[c[0]].name);
   $('#compTxt').textContent=party.length?'Travelling with '+party.join(', ')+'.':'Travelling alone, for now.';
-  $('#author').textContent=nm().toUpperCase();
+
   $('#xpbar').style.width=((H.xp-lo)/(hi-lo)*100).toFixed(1)+'%';
   $('#xptxt').textContent=`${H.xp} XP · ${hi-H.xp} more for level ${L+1}`;
   const n=Object.values(H.loot).reduce((a,b)=>a+b,0);
@@ -644,12 +686,12 @@ $('#inside').addEventListener('click',e=>{e.stopPropagation();closeBook()});
 
 // settings
 const keys=['focus','short','long','every','walkNth','walkLen'];
-function fillSettings(){keys.forEach(k=>$('#s-'+k).value=cfg[k]);$('#s-vol').value=cfg.vol;$('#s-nag').checked=cfg.nag;$('#s-name').value=cfg.name;$('#s-desk').value=cfg.desk||'library';document.body.dataset.desk=cfg.desk||'library'}
+function fillSettings(){keys.forEach(k=>$('#s-'+k).value=cfg[k]);$('#s-vol').value=cfg.vol;$('#s-nag').checked=cfg.nag;$('#s-name').value=customName();$('#s-desk').value=cfg.desk||'library';document.body.dataset.desk=cfg.desk||'library'}
 $('#s-desk').addEventListener('change',e=>{cfg.desk=e.target.value;document.body.dataset.desk=cfg.desk;save()});
 keys.forEach(k=>$('#s-'+k).addEventListener('change',e=>{const el=e.target,v=Math.round(Number(el.value));
   cfg[k]=Math.min(Number(el.max),Math.max(Number(el.min),isFinite(v)&&v>0?v:DEF[k]));el.value=cfg[k];
   if(!S.running)S.remain=len(S.phase);save();render()}));
-$('#s-name').addEventListener('input',e=>{cfg.name=e.target.value.trim().slice(0,20);save();renderStats()});
+$('#s-name').addEventListener('input',e=>{cfg.name=e.target.value.trim().slice(0,24);save();renderStats()});
 $('#s-vol').addEventListener('input',e=>{cfg.vol=Number(e.target.value);save()});
 $('#s-vol').addEventListener('change',()=>{ensureAudio();chime('soft')});
 $('#s-nag').addEventListener('change',e=>{cfg.nag=e.target.checked;save()});
@@ -657,6 +699,7 @@ $('#test').onclick=()=>{ensureAudio();chime('walk')};
 $('#defaults').onclick=()=>{cfg={...DEF,name:cfg.name,hero:cfg.hero,desk:cfg.desk};fillSettings();if(!S.running)S.remain=len(S.phase);save();render()};
 for(const b of document.querySelectorAll('#chips button'))b.onclick=()=>setPhase(b.dataset.p);
 for(const b of document.querySelectorAll('.pick button'))b.onclick=()=>{cfg.hero=b.dataset.hero;save();render();renderStats()};
+$('#reroll').onclick=()=>{cfg.name='';cfg.hn=cfg.hn||{};let n;do{n=rnd(HERO_NAMES[hero()])}while(n===cfg.hn[hero()]);cfg.hn[hero()]=n;$('#s-name').value='';save();renderStats()};
 $('#walked').onclick=()=>{const info={};logWalk(info);S.rests=0;S.owed=false;raise('walk',S.phase,info,true);save();render();renderStats()};
 
 document.addEventListener('pointerdown',ensureAudio,{once:true});
@@ -667,6 +710,7 @@ document.addEventListener('keydown',e=>{
 window.addEventListener('resize',sizeBook);
 
 sizeBook();fillSettings();render();renderStats();
+try{document.fonts.ready.then(()=>{fitText($('#author'),214);fitText($('#tag'),222)})}catch(e){}
 if(S.alert)showAlert();
 setInterval(tick,500);
 }
