@@ -34,7 +34,7 @@ body.open.spread .stage{transform:translateX(calc(var(--bw)/2))}
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .15 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
     radial-gradient(ellipse 85% 80% at 52% 48%,#efdfb8 0%,#ead6a9 55%,#dfc48f 88%,#d2b47c 100%);
   box-shadow:2px 1px 0 #d6c294,4px 2px 0 #c9b483,6px 3px 0 #bba571,0 24px 50px -12px #000e}
-/* cover I ambient motion: drifting clouds, lit tower windows, glints on staff, orb and blade */
+/* cover I ambient motion: drifting clouds, lit tower windows, glints on staff and orrery */
 .cl{animation:drift linear infinite}
 @keyframes drift{from{transform:translateX(-150px)}to{transform:translateX(560px)}}
 .glint{opacity:0;transform-box:fill-box;transform-origin:center}
@@ -339,7 +339,7 @@ body[data-hero=sorceress] #wizlit,body[data-hero=sorceress] #bloom{animation:orb
         <text x="200" y="90" text-anchor="middle" font-family="'Cinzel Decorative',Cinzel,serif" font-weight="900" font-size="42" fill="url(#gold)" stroke="#2a0f06" stroke-width="3.5" paint-order="stroke">ROAD</text>
         <text id="bookline" x="200" y="107" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="10" fill="#ffe9b8" stroke="#1a0c20" stroke-width="2.5" paint-order="stroke" letter-spacing="2">BOOK I OF THE WANDERER SAGA</text>
         <text x="28" y="25" font-family="Cinzel,serif" font-weight="700" font-size="10" fill="#ffe9b8" opacity=".85" letter-spacing="2">FANTASY</text>
-        <text x="372" y="25" text-anchor="end" font-family="Cinzel,serif" font-weight="700" font-size="11" fill="#ffe9b8" opacity=".9"><title>Version 28</title>$4.28</text>
+        <text x="372" y="25" text-anchor="end" font-family="Cinzel,serif" font-weight="700" font-size="11" fill="#ffe9b8" opacity=".9"><title>Version 29</title>$4.29</text>
         <text id="tag" x="200" y="538" text-anchor="middle" font-family="'Crimson Pro',serif" font-style="italic" font-weight="600" font-size="14" fill="#ffe9b8" stroke="#140a14" stroke-width="3.2" paint-order="stroke">“Ready when you are, friend.”</text>
         <text id="author" x="200" y="569" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="17" letter-spacing="3" fill="url(#gold)" stroke="#2a0f06" stroke-width="2.5" paint-order="stroke">PIP</text>
       </g>
@@ -409,7 +409,7 @@ const ROADS=[[[.07,.55],[.24,.53],[.43,.6],[.6,.55],[.76,.52],[.9,.5]],[[.08,.59
  [[.08,.61],[.25,.58],[.42,.55],[.6,.53],[.76,.5],[.93,.43]],[[.07,.58],[.25,.48],[.42,.5],[.6,.53],[.76,.46],[.93,.39]]];
 const POSES=['stand','read','cast','walk1','walk2','rest'];
 const HEROES={wizard:{pre:'wiz',pr:'His',light:{x:312,y:246,core:'#fff1c8',col:'#ffb24a',bloom:30,motes:'#ffd98a'}},
-  sorceress:{pre:'sor',pr:'Her',light:{x:281,y:213,core:'#eafcff',col:'#5fd8ff',bloom:24,motes:'#c9a8ff'}}};
+  sorceress:{pre:'sor',pr:'Her',light:{x:305,y:243,core:'#f2f4ff',col:'#8fc8ff',bloom:24,motes:'#ffe9a8'}}};
 // one cover per book; ring fitted to each painted round object; figures placed on each ledge
 const COMP={owl:{w:76.7,h:62,name:'Quillon the owl'},hound:{w:112.3,h:88,name:'Bracken the wolfhound'},dwarf:{w:107,h:112,name:'Thorvald Copperbeard'},dragon:{w:106.7,h:96,name:'Cinder the dragon'}};
 const BOOKS=[
@@ -635,7 +635,7 @@ function tagline(){
   if(S.alert)return S.alert.next==='walk'?'The road calls! Up, up!':'The hourglass has run dry.';
   if(S.phase==='walk')return S.running?`Onward, to ${nextStop()}!`:'Boots laced. Shall we?';
   if(!S.running)return S.remain<len(S.phase)?'Paused. The wizard waits.':'Ready when you are, friend.';
-  if(S.phase==='focus')return nextIsWalk()?`${HEROES[hero()].pr} feet itch. The road soon…`:hero()==='sorceress'?'Gazing deep into the orb…':'Studying the arcane tomes…';
+  if(S.phase==='focus')return nextIsWalk()?`${HEROES[hero()].pr} feet itch. The road soon…`:hero()==='sorceress'?'Charting the turning spheres…':'Studying the arcane tomes…';
   return S.phase==='long'?'Stew and song at the inn.':'A moment by the fire.';
 }
 function winTitle(rem,L){const t=fmt(rem);return S.running?`${t} · ${NAMES[S.phase]}`:`${t} · ${NAMES[S.phase]} (${rem<L?'paused':'ready'})`}
@@ -653,12 +653,12 @@ function render(){
   if(!S.alert)document.title=winTitle(rem,L);
 }
 let walkFrame=0,curPose='';
-// glint points on each pose (sprite px on the 450x645 canvas): c = staff crystal, o = orb, b = blade
+// glint points on each pose (sprite px on the 450x645 canvas): c = staff crystal / orrery, b = star glint
 const GL={wizard:{stand:[[177,172,'c']],read:[[177,172,'c']],cast:[[210,42,'c']],rest:[[100,283,'c']]},
-  sorceress:{stand:[[308,288,'o'],[228,378,'b']],cast:[[240,130,'o'],[118,418,'b']],rest:[[138,425,'o']]}};
+  sorceress:{stand:[[212,468,'c'],[218,158,'b']],read:[[305,243,'c']],cast:[[373,140,'c'],[212,162,'b']],rest:[[135,445,'c']]}};
 const fxOn=()=>bookIdx()===0;// ambient motion is on cover I only, for now
 // tea cup rims (sprite px) in the resting pose
-const CUP={wizard:[280,306],sorceress:[272,252]};
+const CUP={wizard:[280,306],sorceress:[268,300]};
 function renderSteam(){const g=$('#steam');for(const e of [...g.querySelectorAll('path')])e.remove();
   if(curPose!=='rest'||document.body.classList.contains('away'))return;
   const B=BOOKS[bookIdx()],[px,py]=CUP[hero()],x=B.wx-67.5+px*.3,y=B.feet-193.5+py*.3,NS='http://www.w3.org/2000/svg';
@@ -787,7 +787,7 @@ function versoHTML(v){
   if(v==='loot')return`<div class="rh">Appendix B</div><h3>A GAZETTEER OF CURIOUS OBJECTS</h3>
     ${RELICS.map((n,i)=>`<div class="ld"><span>${n}</span><i></i><span>${212+i*9}</span>${H.loot[n]?'<span class="pc">✓</span>':''}</div>`).join('')}${fol}`;
   const R=seeded(coverAuthor||'x'),terms=['Ashfall Keep','Bracken (hound)','Cinder (dragon)','Dagger, curved','Hourglass, the','Hollowmere','Inn, Hearthstone',
-   'Kettle, endless','Lantern Oak','Moon, the','Orb, crystal','Owls, generally','Quillon','Road, the long','Shardlight','Standing Stones','Tea','Thorvald','Tower of Vaelor','Walking','Wizards, retired'];
+   'Kettle, endless','Lantern Oak','Moon, the','Orrery, brass','Owls, generally','Quillon','Road, the long','Shardlight','Standing Stones','Tea','Thorvald','Tower of Vaelor','Walking','Wizards, retired'];
   return`<div class="rh">Index</div><h3>INDEX</h3><div class="cols">${terms.map(t=>`<div>${t}, ${Math.floor(R()*300+3)}${R()>.5?', '+Math.floor(R()*300+300):''}</div>`).join('')}</div>
     <h3 style="margin-top:18px">ABOUT THE AUTHOR</h3><p style="text-indent:0;font-size:14px">${tc(coverAuthor)}${BIOS[Math.floor(R()*BIOS.length)]}</p>${fol}`;
 }
